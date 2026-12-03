@@ -311,6 +311,9 @@
         },
         "exclusiva": {
           "type": "boolean"
+        },
+        "semTexto": {
+          "type": "boolean"
         }
       }
     },
