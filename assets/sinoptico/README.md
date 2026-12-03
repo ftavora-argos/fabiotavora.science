@@ -60,7 +60,7 @@ Propriedades opcionais:
 - `omitirNoLaudo: true`: o campo só alimenta regras de cálculo.
 - `semRotulo: true`: o texto sai sem "rótulo:" (descrição livre).
 - `maiusculas: true` (texto livre): converte o que foi digitado para maiúsculas no laudo.
-- Em cada opção: `rotulo` é o que aparece no botão, `texto` é o que vai para o laudo (padrão: o próprio rótulo), `exclusiva: true` desmarca as demais numa múltipla escolha.
+- Em cada opção: `rotulo` é o que aparece no botão, `texto` é o que vai para o laudo (padrão: o próprio rótulo), `exclusiva: true` desmarca as demais numa múltipla escolha. `semTexto: true` faz a opção não escrever nada, para que só o campo anexado apareça (por exemplo, o valor do Ki-67 em vez de "não se aplica").
 - Na seção: `cabecalhoLaudo` abre um bloco no laudo, com uma linha em branco antes.
 - Na seção: `cabecalhoDestaque: true` põe o cabeçalho em negrito e sublinhado na prévia e na cópia formatada (a cópia leva texto puro e HTML; o editor de destino escolhe).
 - Na seção: `espacoAntes: true` insere só a linha em branco, sem cabeçalho.

@@ -4,355 +4,21 @@
     "titulo": "Carcinoma de tireoide, ressecção",
     "orgao": "Tireoide",
     "procedimento": "Tireoidectomia",
-    "fonte": "ICCR e OMS 5ª edição, no estilo dos modelos Argos Laboratório (rascunho para revisão)",
-    "versao": "0.1.0",
-    "revisao": "2026-11-26",
-    "estadiamento": "pTNM, 8ª edição do AJCC"
+    "fonte": "Modelo Argos Laboratório",
+    "versao": "0.2.0",
+    "revisao": "2026-12-03",
+    "estadiamento": "pTNM, AJCC 8ª edição"
   },
+  "variaveis": [
+    {
+      "id": "tam",
+      "maiorDe": ["tam1", "tam2", "tam3"]
+    }
+  ],
   "secoes": [
     {
-      "titulo": "Linha de diagnóstico",
-      "campos": [
-        {
-          "id": "diag",
-          "rotulo": "Linha de diagnóstico",
-          "tipo": "calculado",
-          "oculto": true,
-          "semRotulo": true,
-          "opcoes": [
-            {
-              "valor": "ptc",
-              "rotulo": "CARCINOMA PAPILÍFERO DA TIREOIDE"
-            },
-            {
-              "valor": "iefvptc",
-              "rotulo": "CARCINOMA PAPILÍFERO DA TIREOIDE, VARIANTE FOLICULAR INVASIVA ENCAPSULADA"
-            },
-            {
-              "valor": "ftc",
-              "rotulo": "CARCINOMA FOLICULAR DA TIREOIDE"
-            },
-            {
-              "valor": "onco",
-              "rotulo": "CARCINOMA ONCOCÍTICO DA TIREOIDE"
-            },
-            {
-              "valor": "dhgtc",
-              "rotulo": "CARCINOMA DIFERENCIADO DE ALTO GRAU DA TIREOIDE"
-            },
-            {
-              "valor": "pdtc",
-              "rotulo": "CARCINOMA POUCO DIFERENCIADO DA TIREOIDE"
-            },
-            {
-              "valor": "atc",
-              "rotulo": "CARCINOMA ANAPLÁSICO DA TIREOIDE"
-            },
-            {
-              "valor": "mtc",
-              "rotulo": "CARCINOMA MEDULAR DA TIREOIDE"
-            }
-          ],
-          "regras": [
-            {
-              "se": {
-                "campo": "tipo",
-                "igual": "ptc"
-              },
-              "resultado": "ptc",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "tipo",
-                "igual": "iefvptc"
-              },
-              "resultado": "iefvptc",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "tipo",
-                "igual": "ftc"
-              },
-              "resultado": "ftc",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "tipo",
-                "igual": "onco"
-              },
-              "resultado": "onco",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "tipo",
-                "igual": "dhgtc"
-              },
-              "resultado": "dhgtc",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "tipo",
-                "igual": "pdtc"
-              },
-              "resultado": "pdtc",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "tipo",
-                "igual": "atc"
-              },
-              "resultado": "atc",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "tipo",
-                "igual": "mtc"
-              },
-              "resultado": "mtc",
-              "exclusivo": true
-            }
-          ]
-        },
-        {
-          "id": "diag_subtipo",
-          "rotulo": "Subtipo na linha de diagnóstico",
-          "tipo": "calculado",
-          "oculto": true,
-          "anexaEm": "diag",
-          "formato": ", {valor}",
-          "opcoes": [
-            {
-              "valor": "classico",
-              "rotulo": "SUBTIPO CLÁSSICO"
-            },
-            {
-              "valor": "folicular_infiltrativo",
-              "rotulo": "SUBTIPO FOLICULAR INFILTRATIVO"
-            },
-            {
-              "valor": "celulas_altas",
-              "rotulo": "SUBTIPO DE CÉLULAS ALTAS"
-            },
-            {
-              "valor": "celulas_colunares",
-              "rotulo": "SUBTIPO DE CÉLULAS COLUNARES"
-            },
-            {
-              "valor": "hobnail",
-              "rotulo": "SUBTIPO HOBNAIL"
-            },
-            {
-              "valor": "solido",
-              "rotulo": "SUBTIPO SÓLIDO/TRABECULAR"
-            },
-            {
-              "valor": "esclerosante_difuso",
-              "rotulo": "SUBTIPO ESCLEROSANTE DIFUSO"
-            },
-            {
-              "valor": "warthin",
-              "rotulo": "SUBTIPO WARTHIN-SÍMILE"
-            },
-            {
-              "valor": "oncocitico",
-              "rotulo": "SUBTIPO ONCOCÍTICO"
-            }
-          ],
-          "regras": [
-            {
-              "se": {
-                "campo": "ptc_subtipo",
-                "igual": "classico"
-              },
-              "resultado": "classico",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "ptc_subtipo",
-                "igual": "folicular_infiltrativo"
-              },
-              "resultado": "folicular_infiltrativo",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "ptc_subtipo",
-                "igual": "celulas_altas"
-              },
-              "resultado": "celulas_altas",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "ptc_subtipo",
-                "igual": "celulas_colunares"
-              },
-              "resultado": "celulas_colunares",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "ptc_subtipo",
-                "igual": "hobnail"
-              },
-              "resultado": "hobnail",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "ptc_subtipo",
-                "igual": "solido"
-              },
-              "resultado": "solido",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "ptc_subtipo",
-                "igual": "esclerosante_difuso"
-              },
-              "resultado": "esclerosante_difuso",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "ptc_subtipo",
-                "igual": "warthin"
-              },
-              "resultado": "warthin",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "ptc_subtipo",
-                "igual": "oncocitico"
-              },
-              "resultado": "oncocitico",
-              "exclusivo": true
-            }
-          ]
-        },
-        {
-          "id": "diag_invasao",
-          "rotulo": "Padrão de invasão na linha de diagnóstico",
-          "tipo": "calculado",
-          "oculto": true,
-          "anexaEm": "diag",
-          "formato": ", {valor}",
-          "opcoes": [
-            {
-              "valor": "minimamente",
-              "rotulo": "MINIMAMENTE INVASIVO"
-            },
-            {
-              "valor": "angioinvasivo",
-              "rotulo": "ENCAPSULADO ANGIOINVASIVO"
-            },
-            {
-              "valor": "amplamente",
-              "rotulo": "AMPLAMENTE INVASIVO"
-            }
-          ],
-          "regras": [
-            {
-              "se": {
-                "campo": "padrao_invasao",
-                "igual": "minimamente"
-              },
-              "resultado": "minimamente",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "padrao_invasao",
-                "igual": "angioinvasivo"
-              },
-              "resultado": "angioinvasivo",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "padrao_invasao",
-                "igual": "amplamente"
-              },
-              "resultado": "amplamente",
-              "exclusivo": true
-            }
-          ]
-        },
-        {
-          "id": "diag_grau",
-          "rotulo": "Grau na linha de diagnóstico",
-          "tipo": "calculado",
-          "oculto": true,
-          "anexaEm": "diag",
-          "formato": ", {valor}",
-          "visivelSe": {
-            "campo": "tipo",
-            "igual": "mtc"
-          },
-          "opcoes": [
-            {
-              "valor": "baixo",
-              "rotulo": "BAIXO GRAU"
-            },
-            {
-              "valor": "alto",
-              "rotulo": "ALTO GRAU"
-            }
-          ],
-          "regras": [
-            {
-              "se": {
-                "campo": "grau_mtc",
-                "igual": "baixo"
-              },
-              "resultado": "baixo",
-              "exclusivo": true
-            },
-            {
-              "se": {
-                "campo": "grau_mtc",
-                "igual": "alto"
-              },
-              "resultado": "alto",
-              "exclusivo": true
-            }
-          ]
-        },
-        {
-          "id": "diag_tamanho",
-          "rotulo": "Tamanho na linha de diagnóstico",
-          "tipo": "derivado",
-          "oculto": true,
-          "anexaEm": "diag",
-          "formato": ", MEDINDO {valor}",
-          "expressao": "tamanho",
-          "decimais": 1,
-          "unidade": "CM"
-        },
-        {
-          "id": "diag_compl",
-          "rotulo": "Complemento da linha de diagnóstico",
-          "tipo": "texto",
-          "maiusculas": true,
-          "anexaEm": "diag",
-          "formato": ", {valor}",
-          "ajuda": "Opcional. Sai em maiúsculas. Exemplo: não encapsulado, no lobo direito. A linha de diagnóstico é montada a partir do tipo histológico, do subtipo e do tamanho."
-        }
-      ]
-    },
-    {
       "titulo": "Peça e tumor",
-      "cabecalhoLaudo": "Relatório sinóptico ICCR/CAP",
+      "cabecalhoLaudo": "Relatório sinóptico (CAP/NCCN):",
       "cabecalhoDestaque": true,
       "campos": [
         {
@@ -425,7 +91,6 @@
           "id": "integridade",
           "rotulo": "Integridade da tireoide",
           "tipo": "unica",
-          "nucleo": true,
           "opcoes": [
             {
               "valor": "integra",
@@ -439,7 +104,8 @@
               "valor": "fragmentada",
               "rotulo": "peça fragmentada"
             }
-          ]
+          ],
+          "ajuda": "Opcional."
         },
         {
           "id": "focalidade",
@@ -470,10 +136,11 @@
           "ajuda": "Opcional. Se houver mais de um carcinoma de tipos diferentes, descreva em nota."
         },
         {
-          "id": "localizacao",
-          "rotulo": "Localização do tumor",
+          "id": "lateralidade",
+          "rotulo": "Lateralidade do tumor",
           "tipo": "multipla",
           "nucleo": true,
+          "separador": "lista",
           "opcoes": [
             {
               "valor": "lobo_d",
@@ -490,19 +157,33 @@
           ]
         },
         {
-          "id": "tamanho",
-          "rotulo": "Tamanho do tumor (maior foco)",
+          "id": "tam1",
+          "rotulo": "Tamanho do tumor: 1ª dimensão (cm)",
           "rotuloLaudo": "Tamanho do tumor",
           "tipo": "numero",
-          "unidade": "cm",
           "nucleo": true,
-          "ajuda": "Maior dimensão do maior foco. Define o pT."
+          "sufixoLaudo": " cm",
+          "ajuda": "Em tumor multifocal, medidas do maior foco. A maior das três dimensões define o pT."
+        },
+        {
+          "id": "tam2",
+          "rotulo": "2ª dimensão (cm)",
+          "tipo": "numero",
+          "anexaEm": "tam1",
+          "formato": " x {valor}"
+        },
+        {
+          "id": "tam3",
+          "rotulo": "3ª dimensão (cm)",
+          "tipo": "numero",
+          "anexaEm": "tam1",
+          "formato": " x {valor}"
         },
         {
           "id": "tamanho_obs",
           "rotulo": "Observação sobre a medida",
           "tipo": "texto",
-          "anexaEm": "tamanho",
+          "anexaEm": "tam1",
           "formato": " ({valor})",
           "ajuda": "Opcional. Exemplo: demais focos de 0,3 e 0,2 cm."
         },
@@ -558,7 +239,7 @@
             "igual": "ptc"
           },
           "anexaEm": "tipo",
-          "formato": ", {valor}",
+          "formato": " {valor}",
           "opcoes": [
             {
               "valor": "classico",
@@ -637,7 +318,6 @@
           "id": "encapsulamento",
           "rotulo": "Encapsulamento",
           "tipo": "unica",
-          "nucleo": true,
           "opcoes": [
             {
               "valor": "total",
@@ -655,21 +335,33 @@
               "valor": "infiltrativo",
               "rotulo": "não encapsulado, infiltrativo"
             }
-          ]
+          ],
+          "visivelSe": {
+            "campo": "tipo",
+            "em": ["iefvptc", "ftc", "onco"]
+          },
+          "ajuda": "Obrigatório nos tumores encapsulados (variante folicular invasiva encapsulada, folicular, oncocítico); opcional nos demais."
         },
         {
           "id": "invasao_capsular",
           "rotulo": "Invasão capsular",
           "tipo": "unica",
-          "nucleo": true,
           "visivelSe": {
-            "campo": "encapsulamento",
-            "em": ["total", "parcial"]
+            "todos": [
+              {
+                "campo": "tipo",
+                "em": ["iefvptc", "ftc", "onco"]
+              },
+              {
+                "campo": "encapsulamento",
+                "em": ["total", "parcial"]
+              }
+            ]
           },
           "opcoes": [
             {
-              "valor": "nao_identificada",
-              "rotulo": "não identificada"
+              "valor": "nao_detectada",
+              "rotulo": "não detectada"
             },
             {
               "valor": "presente",
@@ -678,24 +370,144 @@
           ]
         },
         {
-          "id": "invasao_vascular",
-          "rotulo": "Invasão vascular (angioinvasão)",
+          "id": "mitoses",
+          "rotulo": "Índice mitótico (mitoses em 2 mm²)",
+          "rotuloLaudo": "Índice mitótico",
+          "tipo": "numero",
+          "nucleo": true,
+          "formato": "{valor}/2mm²",
+          "ajuda": "Contagem em 2 mm² nas áreas de maior atividade. Entra no grau do carcinoma medular."
+        },
+        {
+          "id": "ki67_status",
+          "rotulo": "Índice ki-67",
           "tipo": "unica",
           "nucleo": true,
           "opcoes": [
             {
-              "valor": "nao_identificada",
-              "rotulo": "não identificada"
+              "valor": "na",
+              "rotulo": "não se aplica"
+            },
+            {
+              "valor": "valor",
+              "rotulo": "informar valor",
+              "semTexto": true
+            }
+          ]
+        },
+        {
+          "id": "ki67",
+          "rotulo": "Valor do Ki-67",
+          "tipo": "numero",
+          "unidade": "%",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "ki67_status",
+            "igual": "valor"
+          },
+          "anexaEm": "ki67_status",
+          "formato": "{valor}"
+        },
+        {
+          "id": "necrose",
+          "rotulo": "Necrose tumoral",
+          "tipo": "unica",
+          "nucleo": true,
+          "opcoes": [
+            {
+              "valor": "ausente",
+              "rotulo": "ausente"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "grau_mtc",
+          "rotulo": "Grau histológico (carcinoma medular)",
+          "rotuloLaudo": "Grau histológico",
+          "tipo": "calculado",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "tipo",
+            "igual": "mtc"
+          },
+          "semSugestao": "Informe necrose e índice mitótico para o cálculo.",
+          "ajuda": "Alto grau: necrose, 5 ou mais mitoses em 2 mm² ou Ki-67 de 5% ou mais.",
+          "opcoes": [
+            {
+              "valor": "baixo",
+              "rotulo": "baixo grau"
+            },
+            {
+              "valor": "alto",
+              "rotulo": "alto grau"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "necrose",
+                    "igual": "ausente"
+                  },
+                  {
+                    "campo": "mitoses",
+                    "menorQue": 5
+                  },
+                  {
+                    "nao": {
+                      "campo": "ki67",
+                      "maiorOuIgual": 5
+                    }
+                  }
+                ]
+              },
+              "resultado": "baixo"
+            },
+            {
+              "se": {
+                "campo": "necrose",
+                "igual": "presente"
+              },
+              "resultado": "alto"
+            },
+            {
+              "se": {
+                "campo": "mitoses",
+                "maiorOuIgual": 5
+              },
+              "resultado": "alto"
+            },
+            {
+              "se": {
+                "campo": "ki67",
+                "maiorOuIgual": 5
+              },
+              "resultado": "alto"
+            }
+          ]
+        },
+        {
+          "id": "invasao_vascular",
+          "rotulo": "Invasão vascular",
+          "tipo": "unica",
+          "nucleo": true,
+          "opcoes": [
+            {
+              "valor": "nao_detectada",
+              "rotulo": "não detectada"
             },
             {
               "valor": "focal",
-              "rotulo": "presente, focal (menos de 4 vasos)",
-              "texto": "presente, focal"
+              "rotulo": "presente, focal"
             },
             {
               "valor": "extensa",
-              "rotulo": "presente, extensa (4 ou mais vasos)",
-              "texto": "presente, extensa"
+              "rotulo": "presente, extensa"
             }
           ]
         },
@@ -719,8 +531,8 @@
           "nucleo": true,
           "opcoes": [
             {
-              "valor": "nao_identificada",
-              "rotulo": "não identificada"
+              "valor": "nao_detectada",
+              "rotulo": "não detectada"
             },
             {
               "valor": "presente",
@@ -732,11 +544,11 @@
           "id": "perineural",
           "rotulo": "Invasão perineural",
           "tipo": "unica",
-          "ajuda": "Opcional.",
+          "nucleo": true,
           "opcoes": [
             {
-              "valor": "nao_identificada",
-              "rotulo": "não identificada"
+              "valor": "nao_detectada",
+              "rotulo": "não detectada"
             },
             {
               "valor": "presente",
@@ -746,19 +558,18 @@
         },
         {
           "id": "ete",
-          "rotulo": "Extensão extratireoidiana",
+          "rotulo": "Extensão extratireoideana",
           "tipo": "unica",
           "nucleo": true,
-          "ajuda": "Pela 8ª edição do AJCC, só a extensão macroscópica altera o pT.",
+          "ajuda": "Só a extensão macroscópica altera o pT.",
           "opcoes": [
             {
-              "valor": "nao_identificada",
-              "rotulo": "não identificada"
+              "valor": "ausente",
+              "rotulo": "ausente"
             },
             {
               "valor": "microscopica",
-              "rotulo": "microscópica (apenas tecidos moles peritireoidianos)",
-              "texto": "microscópica, apenas para tecidos moles peritireoidianos"
+              "rotulo": "microscópica, apenas para tecidos moles peritireoidianos"
             },
             {
               "valor": "macroscopica",
@@ -821,145 +632,44 @@
           ]
         },
         {
-          "id": "necrose",
-          "rotulo": "Necrose tumoral",
-          "tipo": "unica",
-          "nucleo": true,
-          "opcoes": [
-            {
-              "valor": "nao_identificada",
-              "rotulo": "não identificada"
-            },
-            {
-              "valor": "presente",
-              "rotulo": "presente"
-            }
-          ]
-        },
-        {
-          "id": "mitoses",
-          "rotulo": "Índice mitótico",
-          "tipo": "numero",
-          "unidade": "mitoses/2 mm²",
-          "ajuda": "Necessário no carcinoma diferenciado de alto grau, no pouco diferenciado e no medular (grau). Contagem em 2 mm² nas áreas de maior atividade."
-        },
-        {
-          "id": "ki67",
-          "rotulo": "Índice de proliferação Ki-67",
-          "tipo": "numero",
-          "unidade": "%",
-          "visivelSe": {
-            "campo": "tipo",
-            "igual": "mtc"
-          },
-          "ajuda": "Opcional. Entra no grau do carcinoma medular."
-        },
-        {
-          "id": "grau_mtc",
-          "rotulo": "Grau histológico (carcinoma medular)",
-          "rotuloLaudo": "Grau histológico",
-          "tipo": "calculado",
-          "nucleo": true,
-          "visivelSe": {
-            "campo": "tipo",
-            "igual": "mtc"
-          },
-          "semSugestao": "Informe necrose e índice mitótico para o cálculo.",
-          "ajuda": "Alto grau: necrose, 5 ou mais mitoses em 2 mm² ou Ki-67 de 5% ou mais.",
-          "opcoes": [
-            {
-              "valor": "baixo",
-              "rotulo": "baixo grau"
-            },
-            {
-              "valor": "alto",
-              "rotulo": "alto grau"
-            }
-          ],
-          "regras": [
-            {
-              "se": {
-                "todos": [
-                  {
-                    "campo": "necrose",
-                    "igual": "nao_identificada"
-                  },
-                  {
-                    "campo": "mitoses",
-                    "menorQue": 5
-                  },
-                  {
-                    "nao": {
-                      "campo": "ki67",
-                      "maiorOuIgual": 5
-                    }
-                  }
-                ]
-              },
-              "resultado": "baixo"
-            },
-            {
-              "se": {
-                "campo": "necrose",
-                "igual": "presente"
-              },
-              "resultado": "alto"
-            },
-            {
-              "se": {
-                "campo": "mitoses",
-                "maiorOuIgual": 5
-              },
-              "resultado": "alto"
-            },
-            {
-              "se": {
-                "campo": "ki67",
-                "maiorOuIgual": 5
-              },
-              "resultado": "alto"
-            }
-          ]
-        },
-        {
-          "id": "margens",
-          "rotulo": "Margens cirúrgicas",
+          "id": "superficie",
+          "rotulo": "Superfície tireoidiana",
           "tipo": "unica",
           "nucleo": true,
           "permiteNaoAvaliavel": true,
           "opcoes": [
             {
-              "valor": "livres",
-              "rotulo": "livres de neoplasia"
+              "valor": "livre",
+              "rotulo": "livre"
             },
             {
-              "valor": "comprometidas",
-              "rotulo": "comprometidas pela neoplasia"
+              "valor": "comprometida",
+              "rotulo": "comprometida pela neoplasia"
             }
           ]
         },
         {
-          "id": "margem_dist",
-          "rotulo": "Distância da neoplasia à margem mais próxima",
+          "id": "superficie_dist",
+          "rotulo": "Distância da neoplasia à superfície",
           "tipo": "numero",
-          "unidade": "mm",
+          "unidade": "cm",
           "visivelSe": {
-            "campo": "margens",
-            "igual": "livres"
+            "campo": "superficie",
+            "igual": "livre"
           },
-          "anexaEm": "margens",
-          "formato": ", com a neoplasia a {valor} da margem mais próxima",
+          "anexaEm": "superficie",
+          "formato": ", distando {valor} da neoplasia",
           "ajuda": "Opcional."
         },
         {
-          "id": "margem_local",
+          "id": "superficie_local",
           "rotulo": "Local do comprometimento",
           "tipo": "texto",
           "visivelSe": {
-            "campo": "margens",
-            "igual": "comprometidas"
+            "campo": "superficie",
+            "igual": "comprometida"
           },
-          "anexaEm": "margens",
+          "anexaEm": "superficie",
           "formato": " ({valor})",
           "ajuda": "Opcional. Exemplo: face posterior do lobo direito."
         },
@@ -971,17 +681,29 @@
           "opcoes": [
             {
               "valor": "negativos",
-              "rotulo": "ausência de metástase"
+              "rotulo": "livres de neoplasia"
             },
             {
               "valor": "positivos",
-              "rotulo": "carcinoma metastático"
+              "rotulo": "comprometidos por carcinoma metastático"
             },
             {
               "valor": "nao_enviados",
               "rotulo": "não enviados ou não identificados"
             }
           ]
+        },
+        {
+          "id": "ln_total_neg",
+          "rotulo": "Número de linfonodos examinados",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "negativos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": " (0/{valor})"
         },
         {
           "id": "ln_positivos",
@@ -993,11 +715,10 @@
             "igual": "positivos"
           },
           "anexaEm": "linfonodos",
-          "formato": " em {valor} linfonodos",
-          "formatoUm": " em {valor} linfonodo"
+          "formato": " ({valor}"
         },
         {
-          "id": "ln_examinados",
+          "id": "ln_total",
           "rotulo": "Número de linfonodos examinados",
           "tipo": "numero",
           "nucleo": true,
@@ -1006,21 +727,7 @@
             "igual": "positivos"
           },
           "anexaEm": "linfonodos",
-          "formato": " ({valor} examinados)",
-          "formatoUm": " ({valor} examinado)"
-        },
-        {
-          "id": "ln_examinados_neg",
-          "rotulo": "Número de linfonodos examinados",
-          "tipo": "numero",
-          "nucleo": true,
-          "visivelSe": {
-            "campo": "linfonodos",
-            "igual": "negativos"
-          },
-          "anexaEm": "linfonodos",
-          "formato": " em {valor} linfonodos examinados",
-          "formatoUm": " em {valor} linfonodo examinado"
+          "formato": "/{valor})"
         },
         {
           "id": "ln_compartimentos",
@@ -1108,6 +815,99 @@
           ]
         },
         {
+          "id": "metastases",
+          "rotulo": "Metástase à distância",
+          "tipo": "unica",
+          "nucleo": true,
+          "ajuda": "Define o pM.",
+          "opcoes": [
+            {
+              "valor": "na",
+              "rotulo": "não se aplica"
+            },
+            {
+              "valor": "nao_informada",
+              "rotulo": "não informada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente, confirmada histologicamente",
+              "texto": "presente"
+            }
+          ]
+        },
+        {
+          "id": "met_sitios",
+          "rotulo": "Sítios de metástase",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "visivelSe": {
+            "campo": "metastases",
+            "igual": "presente"
+          },
+          "anexaEm": "metastases",
+          "formato": " ({valor})",
+          "opcoes": [
+            {
+              "valor": "pulmao",
+              "rotulo": "pulmão"
+            },
+            {
+              "valor": "osso",
+              "rotulo": "osso"
+            },
+            {
+              "valor": "figado",
+              "rotulo": "fígado"
+            },
+            {
+              "valor": "cerebro",
+              "rotulo": "sistema nervoso central"
+            },
+            {
+              "valor": "linfonodo_nao_regional",
+              "rotulo": "linfonodo não regional"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Achados adicionais",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "achados",
+          "rotulo": "Achados adicionais",
+          "tipo": "multipla",
+          "permiteOutro": true,
+          "separador": "lista",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "tireoidite_linfocitica",
+              "rotulo": "tireoidite linfocítica"
+            },
+            {
+              "valor": "hashimoto",
+              "rotulo": "tireoidite de Hashimoto"
+            },
+            {
+              "valor": "bocio",
+              "rotulo": "bócio coloide (hiperplasia nodular)"
+            },
+            {
+              "valor": "hiperplasia_c",
+              "rotulo": "hiperplasia de células C"
+            },
+            {
+              "valor": "sem_alteracoes",
+              "rotulo": "parênquima tireoidiano sem alterações significativas"
+            }
+          ]
+        },
+        {
           "id": "paratireoides",
           "rotulo": "Paratireoides",
           "tipo": "unica",
@@ -1138,98 +938,17 @@
           "anexaEm": "paratireoides",
           "formato": " ({valor})",
           "ajuda": "Opcional."
-        },
-        {
-          "id": "achados",
-          "rotulo": "Achados adicionais",
-          "tipo": "multipla",
-          "permiteOutro": true,
-          "ajuda": "Opcional.",
-          "opcoes": [
-            {
-              "valor": "bocio",
-              "rotulo": "bócio coloide (hiperplasia nodular)"
-            },
-            {
-              "valor": "tireoidite_linfocitica",
-              "rotulo": "tireoidite linfocítica crônica"
-            },
-            {
-              "valor": "hashimoto",
-              "rotulo": "tireoidite de Hashimoto"
-            },
-            {
-              "valor": "hiperplasia_c",
-              "rotulo": "hiperplasia de células C"
-            },
-            {
-              "valor": "sem_alteracoes",
-              "rotulo": "parênquima tireoidiano sem alterações significativas",
-              "exclusiva": true
-            }
-          ]
-        },
-        {
-          "id": "metastases",
-          "rotulo": "Metástases à distância",
-          "tipo": "unica",
-          "ajuda": "Opcional. Só entra no laudo se marcado. Define o pM.",
-          "opcoes": [
-            {
-              "valor": "nao_informadas",
-              "rotulo": "não informadas"
-            },
-            {
-              "valor": "presentes",
-              "rotulo": "presentes, confirmadas histologicamente",
-              "texto": "presentes"
-            }
-          ]
-        },
-        {
-          "id": "met_sitios",
-          "rotulo": "Sítios de metástase",
-          "tipo": "multipla",
-          "nucleo": true,
-          "permiteOutro": true,
-          "visivelSe": {
-            "campo": "metastases",
-            "igual": "presentes"
-          },
-          "anexaEm": "metastases",
-          "formato": " ({valor})",
-          "opcoes": [
-            {
-              "valor": "pulmao",
-              "rotulo": "pulmão"
-            },
-            {
-              "valor": "osso",
-              "rotulo": "osso"
-            },
-            {
-              "valor": "figado",
-              "rotulo": "fígado"
-            },
-            {
-              "valor": "cerebro",
-              "rotulo": "sistema nervoso central"
-            },
-            {
-              "valor": "linfonodo_nao_regional",
-              "rotulo": "linfonodo não regional"
-            }
-          ]
         }
       ]
     },
     {
       "titulo": "Estadiamento patológico",
+      "espacoAntes": true,
       "campos": [
         {
           "id": "pT",
           "rotulo": "Tumor primário (pT)",
-          "rotuloLaudo": "Estadiamento patológico (AJCC, 8ª edição)",
+          "rotuloLaudo": "Estadiamento patológico (pTNM, AJCC 8ª edição)",
           "tipo": "calculado",
           "nucleo": true,
           "prefixo": {
@@ -1247,7 +966,7 @@
               }
             ]
           },
-          "semSugestao": "Informe o tamanho do tumor e a extensão extratireoidiana para o cálculo.",
+          "semSugestao": "Informe o tamanho do tumor e a extensão extratireoideana para o cálculo.",
           "opcoes": [
             {
               "valor": "TX",
@@ -1289,14 +1008,14 @@
           "regras": [
             {
               "se": {
-                "campo": "tamanho",
+                "campo": "tam",
                 "menorOuIgual": 1
               },
               "resultado": "T1a"
             },
             {
               "se": {
-                "campo": "tamanho",
+                "campo": "tam",
                 "maiorQue": 1,
                 "menorOuIgual": 2
               },
@@ -1304,7 +1023,7 @@
             },
             {
               "se": {
-                "campo": "tamanho",
+                "campo": "tam",
                 "maiorQue": 2,
                 "menorOuIgual": 4
               },
@@ -1312,7 +1031,7 @@
             },
             {
               "se": {
-                "campo": "tamanho",
+                "campo": "tam",
                 "maiorQue": 4
               },
               "resultado": "T3a"
@@ -1351,7 +1070,7 @@
           "anexaEm": "pT",
           "formato": ", {valor}",
           "semSugestao": "Informe os linfonodos regionais e os compartimentos para o cálculo.",
-          "ajuda": "N0a: linfonodos examinados sem metástase. N1a: níveis VI ou VII. N1b: níveis I a V ou retrofaríngeo.",
+          "ajuda": "N0: linfonodos examinados sem metástase. N1a: níveis VI ou VII. N1b: níveis I a V ou retrofaríngeo.",
           "opcoes": [
             {
               "valor": "NX",
@@ -1364,6 +1083,10 @@
             {
               "valor": "N0a",
               "rotulo": "N0a"
+            },
+            {
+              "valor": "N0b",
+              "rotulo": "N0b"
             },
             {
               "valor": "N1a",
@@ -1388,7 +1111,7 @@
                 "campo": "linfonodos",
                 "igual": "negativos"
               },
-              "resultado": "N0a",
+              "resultado": "N0",
               "exclusivo": true
             },
             {
@@ -1428,7 +1151,7 @@
             {
               "se": {
                 "campo": "metastases",
-                "igual": "presentes"
+                "igual": "presente"
               },
               "resultado": "M1"
             }
@@ -1438,6 +1161,7 @@
     },
     {
       "titulo": "Nota",
+      "espacoAntes": true,
       "campos": [
         {
           "id": "nota",
@@ -1449,8 +1173,8 @@
           "opcoes": [
             {
               "valor": "ete_micro",
-              "rotulo": "extensão extratireoidiana microscópica não altera o pT",
-              "texto": "A extensão extratireoidiana microscópica não altera a categoria pT pela 8ª edição do AJCC."
+              "rotulo": "extensão extratireoideana microscópica não altera o pT",
+              "texto": "A extensão extratireoideana microscópica não altera a categoria pT pela 8ª edição do AJCC."
             },
             {
               "valor": "braf",

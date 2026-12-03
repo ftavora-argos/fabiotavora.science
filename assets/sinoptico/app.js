@@ -340,7 +340,8 @@
   function textoOpcao(campo, v) {
     if (v === NA) return TEXTO_NA;
     if (v === OUTRO) return (estado.outros[campo.id] || "").trim() || null;
-    for (var i = 0; i < campo.opcoes.length; i++) if (campo.opcoes[i].valor === v) return campo.opcoes[i].texto || campo.opcoes[i].rotulo;
+    for (var i = 0; i < campo.opcoes.length; i++)
+      if (campo.opcoes[i].valor === v) return campo.opcoes[i].semTexto ? "" : campo.opcoes[i].texto || campo.opcoes[i].rotulo;
     return null;
   }
 
