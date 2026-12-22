@@ -63,6 +63,14 @@
       "procedimento": "Prostatectomia radical",
       "arquivo": "prostata-prostatectomia.json",
       "icone": "prostata"
+    },
+    {
+      "id": "rim-nefrectomia",
+      "titulo": "Carcinoma de células renais, nefrectomia",
+      "orgao": "Rim",
+      "procedimento": "Nefrectomia",
+      "arquivo": "rim-nefrectomia.json",
+      "icone": "rim"
     }
   ]
 }
