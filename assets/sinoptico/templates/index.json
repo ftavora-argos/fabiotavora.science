@@ -63,6 +63,14 @@
       "procedimento": "Prostatectomia radical",
       "arquivo": "prostata-prostatectomia.json",
       "icone": "prostata"
+    },
+    {
+      "id": "endometrio-histerectomia",
+      "titulo": "Carcinoma do endométrio, histerectomia",
+      "orgao": "Útero (corpo)",
+      "procedimento": "Histerectomia",
+      "arquivo": "endometrio-histerectomia.json",
+      "icone": "utero"
     }
   ]
 }
