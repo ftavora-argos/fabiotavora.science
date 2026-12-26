@@ -65,6 +65,14 @@
       "icone": "prostata"
     },
     {
+      "id": "endometrio-histerectomia",
+      "titulo": "Carcinoma do endométrio, histerectomia",
+      "orgao": "Útero (corpo)",
+      "procedimento": "Histerectomia",
+      "arquivo": "endometrio-histerectomia.json",
+      "icone": "utero"
+    },
+    {
       "id": "bexiga-resseccao",
       "titulo": "Carcinoma urotelial de bexiga, RTU e cistectomia",
       "orgao": "Bexiga",
