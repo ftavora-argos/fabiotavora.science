@@ -71,6 +71,22 @@
       "procedimento": "Histerectomia",
       "arquivo": "endometrio-histerectomia.json",
       "icone": "utero"
+    },
+    {
+      "id": "bexiga-resseccao",
+      "titulo": "Carcinoma urotelial de bexiga, RTU e cistectomia",
+      "orgao": "Bexiga",
+      "procedimento": "RTU e cistectomia",
+      "arquivo": "bexiga-resseccao.json",
+      "icone": "bexiga"
+    },
+    {
+      "id": "rim-nefrectomia",
+      "titulo": "Carcinoma de células renais, nefrectomia",
+      "orgao": "Rim",
+      "procedimento": "Nefrectomia",
+      "arquivo": "rim-nefrectomia.json",
+      "icone": "rim"
     }
   ]
 }
