@@ -65,6 +65,14 @@
       "icone": "prostata"
     },
     {
+      "id": "colo-uterino",
+      "titulo": "Carcinoma do colo uterino",
+      "orgao": "Útero (colo)",
+      "procedimento": "Conização, traquelectomia ou histerectomia",
+      "arquivo": "colo-uterino.json",
+      "icone": "colo_uterino"
+    },
+    {
       "id": "endometrio-histerectomia",
       "titulo": "Carcinoma do endométrio, histerectomia",
       "orgao": "Útero (corpo)",
