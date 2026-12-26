@@ -1,0 +1,1983 @@
+{
+  "meta": {
+    "id": "bexiga-resseccao",
+    "titulo": "Carcinoma urotelial de bexiga, RTU e cistectomia",
+    "orgao": "Bexiga",
+    "procedimento": "RTU e cistectomia",
+    "fonte": "Modelo Argos Laboratório",
+    "versao": "0.1.0",
+    "revisao": "2026-12-23",
+    "estadiamento": "pTNM, AJCC 8ª edição"
+  },
+  "secoes": [
+    {
+      "titulo": "Peça e tumor",
+      "cabecalhoLaudo": "Relatório sinóptico (CAP/NCCN):",
+      "cabecalhoDestaque": true,
+      "campos": [
+        {
+          "id": "procedimento",
+          "rotulo": "Procedimento",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteOutro": true,
+          "opcoes": [
+            {
+              "valor": "rtu",
+              "rotulo": "ressecção transuretral (RTU)",
+              "texto": "ressecção transuretral de bexiga"
+            },
+            {
+              "valor": "biopsia",
+              "rotulo": "biópsia vesical"
+            },
+            {
+              "valor": "cist_parcial",
+              "rotulo": "cistectomia parcial"
+            },
+            {
+              "valor": "cist_radical",
+              "rotulo": "cistectomia radical"
+            },
+            {
+              "valor": "cistoprostatectomia",
+              "rotulo": "cistoprostatectomia radical"
+            },
+            {
+              "valor": "exenteracao",
+              "rotulo": "exenteração pélvica anterior"
+            }
+          ]
+        },
+        {
+          "id": "linfadenectomia",
+          "rotulo": "Linfadenectomia",
+          "tipo": "unica",
+          "visivelSe": {
+            "campo": "procedimento",
+            "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+          },
+          "anexaEm": "procedimento",
+          "formato": ", com {valor}",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "pelvica_bilateral",
+              "rotulo": "linfadenectomia pélvica bilateral"
+            },
+            {
+              "valor": "pelvica_estendida",
+              "rotulo": "linfadenectomia pélvica estendida"
+            },
+            {
+              "valor": "pelvica_unilateral",
+              "rotulo": "linfadenectomia pélvica unilateral"
+            }
+          ]
+        },
+        {
+          "id": "tratamento_previo",
+          "rotulo": "Tratamento prévio",
+          "tipo": "multipla",
+          "permiteOutro": true,
+          "separador": "lista",
+          "ajuda": "Opcional, conforme informação clínica. Quimioterapia sistêmica ou radioterapia acrescentam o prefixo y ao estadiamento; BCG e quimioterapia intravesical não.",
+          "opcoes": [
+            {
+              "valor": "bcg",
+              "rotulo": "BCG intravesical"
+            },
+            {
+              "valor": "qt_intravesical",
+              "rotulo": "quimioterapia intravesical"
+            },
+            {
+              "valor": "qt_neo",
+              "rotulo": "quimioterapia neoadjuvante"
+            },
+            {
+              "valor": "radio",
+              "rotulo": "radioterapia"
+            },
+            {
+              "valor": "nao_informado",
+              "rotulo": "não informado",
+              "exclusiva": true
+            }
+          ]
+        },
+        {
+          "id": "localizacao",
+          "rotulo": "Localização do tumor",
+          "tipo": "multipla",
+          "permiteOutro": true,
+          "separador": "lista",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp", "residual_ausente"]
+              }
+            ]
+          },
+          "ajuda": "Obrigatório na cistectomia; na RTU depende da informação do urologista.",
+          "opcoes": [
+            {
+              "valor": "trigono",
+              "rotulo": "trígono"
+            },
+            {
+              "valor": "colo",
+              "rotulo": "colo vesical"
+            },
+            {
+              "valor": "lateral_d",
+              "rotulo": "parede lateral direita"
+            },
+            {
+              "valor": "lateral_e",
+              "rotulo": "parede lateral esquerda"
+            },
+            {
+              "valor": "anterior",
+              "rotulo": "parede anterior"
+            },
+            {
+              "valor": "posterior",
+              "rotulo": "parede posterior"
+            },
+            {
+              "valor": "cupula",
+              "rotulo": "cúpula"
+            },
+            {
+              "valor": "diverticulo",
+              "rotulo": "divertículo"
+            }
+          ]
+        },
+        {
+          "id": "localizacao_rtu",
+          "rotulo": "Localização informada",
+          "tipo": "multipla",
+          "permiteOutro": true,
+          "separador": "lista",
+          "visivelSe": {
+            "campo": "procedimento",
+            "em": ["rtu", "biopsia"]
+          },
+          "ajuda": "Opcional. Conforme o pedido médico.",
+          "opcoes": [
+            {
+              "valor": "trigono",
+              "rotulo": "trígono"
+            },
+            {
+              "valor": "colo",
+              "rotulo": "colo vesical"
+            },
+            {
+              "valor": "lateral_d",
+              "rotulo": "parede lateral direita"
+            },
+            {
+              "valor": "lateral_e",
+              "rotulo": "parede lateral esquerda"
+            },
+            {
+              "valor": "anterior",
+              "rotulo": "parede anterior"
+            },
+            {
+              "valor": "posterior",
+              "rotulo": "parede posterior"
+            },
+            {
+              "valor": "cupula",
+              "rotulo": "cúpula"
+            },
+            {
+              "valor": "diverticulo",
+              "rotulo": "divertículo"
+            }
+          ]
+        },
+        {
+          "id": "focalidade",
+          "rotulo": "Focalidade do tumor",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp", "residual_ausente"]
+              }
+            ]
+          },
+          "opcoes": [
+            {
+              "valor": "unifocal",
+              "rotulo": "unifocal"
+            },
+            {
+              "valor": "multifocal",
+              "rotulo": "multifocal"
+            }
+          ]
+        },
+        {
+          "id": "tam1",
+          "rotulo": "Tamanho do tumor: 1ª dimensão (cm)",
+          "rotuloLaudo": "Tamanho do tumor",
+          "tipo": "numero",
+          "nucleo": true,
+          "sufixoLaudo": " cm",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp", "residual_ausente"]
+              }
+            ]
+          },
+          "ajuda": "Em tumor multifocal, medidas do maior. Não altera o pT."
+        },
+        {
+          "id": "tam2",
+          "rotulo": "2ª dimensão (cm)",
+          "tipo": "numero",
+          "anexaEm": "tam1",
+          "formato": " x {valor}",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp", "residual_ausente"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "tam3",
+          "rotulo": "3ª dimensão (cm)",
+          "tipo": "numero",
+          "anexaEm": "tam1",
+          "formato": " x {valor}",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp", "residual_ausente"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "configuracao",
+          "rotulo": "Configuração do tumor",
+          "tipo": "unica",
+          "visivelSe": {
+            "campo": "tipo",
+            "naoEm": ["papiloma", "papiloma_inv", "punlmp", "residual_ausente"]
+          },
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "papilar_exofitico",
+              "rotulo": "papilar exofítico"
+            },
+            {
+              "valor": "papilar_endofitico",
+              "rotulo": "papilar endofítico (invertido)"
+            },
+            {
+              "valor": "papilar_misto",
+              "rotulo": "papilar exofítico com componente endofítico"
+            },
+            {
+              "valor": "papilar_infiltrativo",
+              "rotulo": "papilar e infiltrativo"
+            },
+            {
+              "valor": "solido",
+              "rotulo": "sólido/nodular"
+            },
+            {
+              "valor": "infiltrativo",
+              "rotulo": "infiltrativo"
+            },
+            {
+              "valor": "plano",
+              "rotulo": "plano"
+            },
+            {
+              "valor": "ulcerado",
+              "rotulo": "ulcerado"
+            }
+          ]
+        },
+        {
+          "id": "tipo",
+          "rotulo": "Tipo histológico",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteOutro": true,
+          "ajuda": "OMS 5ª edição. Carcinomas neuroendócrinos entram como tipo principal, não como diferenciação divergente.",
+          "opcoes": [
+            {
+              "valor": "papiloma",
+              "rotulo": "papiloma urotelial"
+            },
+            {
+              "valor": "papiloma_inv",
+              "rotulo": "papiloma urotelial invertido"
+            },
+            {
+              "valor": "punlmp",
+              "rotulo": "neoplasia urotelial papilar de baixo potencial de malignidade"
+            },
+            {
+              "valor": "cup_bg",
+              "rotulo": "carcinoma urotelial papilar não invasivo, de baixo grau"
+            },
+            {
+              "valor": "cup_ag",
+              "rotulo": "carcinoma urotelial papilar não invasivo, de alto grau"
+            },
+            {
+              "valor": "cis",
+              "rotulo": "carcinoma urotelial in situ"
+            },
+            {
+              "valor": "cu_inv_pap",
+              "rotulo": "carcinoma urotelial papilar invasivo"
+            },
+            {
+              "valor": "cu_inv",
+              "rotulo": "carcinoma urotelial invasivo"
+            },
+            {
+              "valor": "cec",
+              "rotulo": "carcinoma de células escamosas"
+            },
+            {
+              "valor": "adeno",
+              "rotulo": "adenocarcinoma"
+            },
+            {
+              "valor": "cnepc",
+              "rotulo": "carcinoma neuroendócrino de pequenas células"
+            },
+            {
+              "valor": "cnegc",
+              "rotulo": "carcinoma neuroendócrino de grandes células"
+            },
+            {
+              "valor": "residual_ausente",
+              "rotulo": "ausência de neoplasia residual",
+              "texto": "sem neoplasia residual"
+            }
+          ]
+        },
+        {
+          "id": "componente_ag",
+          "rotulo": "Componente de alto grau",
+          "tipo": "unica",
+          "visivelSe": {
+            "campo": "tipo",
+            "igual": "cup_bg"
+          },
+          "anexaEm": "tipo",
+          "formato": ", {valor}",
+          "ajuda": "Opcional. Componente de alto grau de 5% ou mais classifica a lesão como de alto grau.",
+          "opcoes": [
+            {
+              "valor": "menor5",
+              "rotulo": "presente, menor que 5%",
+              "texto": "com componente minoritário de alto grau (<5%)"
+            }
+          ]
+        },
+        {
+          "id": "subtipo",
+          "rotulo": "Subtipos histológicos",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "separador": "lista",
+          "visivelSe": {
+            "campo": "tipo",
+            "em": ["cu_inv", "cu_inv_pap"]
+          },
+          "opcoes": [
+            {
+              "valor": "ausente",
+              "rotulo": "não identificados",
+              "exclusiva": true
+            },
+            {
+              "valor": "ninhos",
+              "rotulo": "em ninhos"
+            },
+            {
+              "valor": "grandes_ninhos",
+              "rotulo": "em grandes ninhos"
+            },
+            {
+              "valor": "tubular",
+              "rotulo": "tubular e microcístico"
+            },
+            {
+              "valor": "micropapilar",
+              "rotulo": "micropapilar"
+            },
+            {
+              "valor": "linfoepitelioma",
+              "rotulo": "linfoepitelioma-símile"
+            },
+            {
+              "valor": "plasmocitoide",
+              "rotulo": "plasmocitoide"
+            },
+            {
+              "valor": "sarcomatoide",
+              "rotulo": "sarcomatoide"
+            },
+            {
+              "valor": "celulas_gigantes",
+              "rotulo": "de células gigantes"
+            },
+            {
+              "valor": "pouco_diferenciado",
+              "rotulo": "pouco diferenciado"
+            },
+            {
+              "valor": "rico_lipidios",
+              "rotulo": "rico em lipídios"
+            },
+            {
+              "valor": "celulas_claras",
+              "rotulo": "de células claras (rico em glicogênio)"
+            }
+          ]
+        },
+        {
+          "id": "subtipo_pct",
+          "rotulo": "Percentual dos subtipos",
+          "tipo": "texto",
+          "anexaEm": "subtipo",
+          "formato": " ({valor})",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "tipo",
+                "em": ["cu_inv", "cu_inv_pap"]
+              },
+              {
+                "nao": {
+                  "campo": "subtipo",
+                  "contem": ["ausente"]
+                }
+              },
+              {
+                "campo": "subtipo",
+                "preenchido": true
+              }
+            ]
+          },
+          "ajuda": "Opcional. Exemplo: 30%."
+        },
+        {
+          "id": "divergente",
+          "rotulo": "Diferenciação divergente",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "separador": "lista",
+          "visivelSe": {
+            "campo": "tipo",
+            "em": ["cu_inv", "cu_inv_pap"]
+          },
+          "opcoes": [
+            {
+              "valor": "ausente",
+              "rotulo": "não identificada",
+              "exclusiva": true
+            },
+            {
+              "valor": "escamosa",
+              "rotulo": "escamosa"
+            },
+            {
+              "valor": "glandular",
+              "rotulo": "glandular"
+            },
+            {
+              "valor": "trofoblastica",
+              "rotulo": "trofoblástica"
+            },
+            {
+              "valor": "mulleriana",
+              "rotulo": "mülleriana"
+            }
+          ]
+        },
+        {
+          "id": "divergente_pct",
+          "rotulo": "Percentual da diferenciação divergente",
+          "tipo": "texto",
+          "anexaEm": "divergente",
+          "formato": " ({valor})",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "tipo",
+                "em": ["cu_inv", "cu_inv_pap"]
+              },
+              {
+                "nao": {
+                  "campo": "divergente",
+                  "contem": ["ausente"]
+                }
+              },
+              {
+                "campo": "divergente",
+                "preenchido": true
+              }
+            ]
+          },
+          "ajuda": "Opcional. Exemplo: 20%."
+        },
+        {
+          "id": "grau",
+          "rotulo": "Grau histológico",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "tipo",
+            "em": ["cu_inv", "cu_inv_pap"]
+          },
+          "opcoes": [
+            {
+              "valor": "alto",
+              "rotulo": "alto grau"
+            },
+            {
+              "valor": "baixo",
+              "rotulo": "baixo grau"
+            }
+          ]
+        },
+        {
+          "id": "grau_g",
+          "rotulo": "Grau histológico (diferenciação)",
+          "rotuloLaudo": "Grau histológico",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteNaoAvaliavel": true,
+          "visivelSe": {
+            "campo": "tipo",
+            "em": ["cec", "adeno"]
+          },
+          "opcoes": [
+            {
+              "valor": "g1",
+              "rotulo": "bem diferenciado (G1)"
+            },
+            {
+              "valor": "g2",
+              "rotulo": "moderadamente diferenciado (G2)"
+            },
+            {
+              "valor": "g3",
+              "rotulo": "pouco diferenciado (G3)"
+            }
+          ]
+        },
+        {
+          "id": "extensao_rtu",
+          "rotulo": "Extensão da invasão",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["rtu", "biopsia"]
+              },
+              {
+                "campo": "tipo",
+                "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+              }
+            ]
+          },
+          "ajuda": "Na RTU, tecido adiposo pode estar na lâmina própria ou na muscular própria: não equivale a pT3, e o pT fica para escolha manual.",
+          "opcoes": [
+            {
+              "valor": "lp",
+              "rotulo": "lâmina própria"
+            },
+            {
+              "valor": "mp",
+              "rotulo": "muscular própria (detrusor)"
+            },
+            {
+              "valor": "adiposo",
+              "rotulo": "tecido adiposo"
+            },
+            {
+              "valor": "indeterminada",
+              "rotulo": "profundidade indeterminada"
+            }
+          ]
+        },
+        {
+          "id": "lp_extensao",
+          "rotulo": "Extensão na lâmina própria",
+          "tipo": "unica",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["rtu", "biopsia"]
+              },
+              {
+                "campo": "tipo",
+                "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+              },
+              {
+                "campo": "extensao_rtu",
+                "igual": "lp"
+              }
+            ]
+          },
+          "anexaEm": "extensao_rtu",
+          "formato": ", {valor}",
+          "ajuda": "Opcional (subestadiamento do pT1).",
+          "opcoes": [
+            {
+              "valor": "focal",
+              "rotulo": "focal"
+            },
+            {
+              "valor": "extensa",
+              "rotulo": "extensa"
+            }
+          ]
+        },
+        {
+          "id": "lp_mm",
+          "rotulo": "Profundidade ou extensão máxima da invasão na lâmina própria",
+          "tipo": "numero",
+          "unidade": "mm",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["rtu", "biopsia"]
+              },
+              {
+                "campo": "tipo",
+                "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+              },
+              {
+                "campo": "extensao_rtu",
+                "igual": "lp"
+              }
+            ]
+          },
+          "anexaEm": "extensao_rtu",
+          "formato": " ({valor})",
+          "ajuda": "Opcional."
+        },
+        {
+          "id": "muscular_amostra",
+          "rotulo": "Muscular própria na amostra",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["rtu", "biopsia"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp", "residual_ausente"]
+              }
+            ]
+          },
+          "opcoes": [
+            {
+              "valor": "presente_livre",
+              "rotulo": "presente, livre de neoplasia"
+            },
+            {
+              "valor": "presente_comprometida",
+              "rotulo": "presente, comprometida pela neoplasia"
+            },
+            {
+              "valor": "ausente",
+              "rotulo": "não identificada"
+            },
+            {
+              "valor": "indeterminada",
+              "rotulo": "indeterminada (muscular da mucosa x muscular própria)"
+            }
+          ]
+        },
+        {
+          "id": "extensao",
+          "rotulo": "Extensão do tumor",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+              }
+            ]
+          },
+          "opcoes": [
+            {
+              "valor": "lp",
+              "rotulo": "invade a lâmina própria"
+            },
+            {
+              "valor": "mp_int",
+              "rotulo": "invade a metade interna da muscular própria"
+            },
+            {
+              "valor": "mp_ext",
+              "rotulo": "invade a metade externa da muscular própria"
+            },
+            {
+              "valor": "peri_micro",
+              "rotulo": "invade o tecido perivesical, microscopicamente"
+            },
+            {
+              "valor": "peri_macro",
+              "rotulo": "invade o tecido perivesical, macroscopicamente (massa extravesical)"
+            }
+          ]
+        },
+        {
+          "id": "estruturas",
+          "rotulo": "Invasão de estruturas adjacentes",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "separador": "lista",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+              },
+              {
+                "campo": "extensao",
+                "em": ["peri_micro", "peri_macro"]
+              }
+            ]
+          },
+          "ajuda": "Só a invasão direta a partir do tumor extravesical. Estroma prostático, vesículas seminais, útero e vagina definem T4a; parede pélvica ou abdominal, T4b.",
+          "opcoes": [
+            {
+              "valor": "ausente",
+              "rotulo": "não identificada",
+              "exclusiva": true
+            },
+            {
+              "valor": "prostata",
+              "rotulo": "estroma prostático"
+            },
+            {
+              "valor": "vesiculas",
+              "rotulo": "vesículas seminais"
+            },
+            {
+              "valor": "utero",
+              "rotulo": "útero"
+            },
+            {
+              "valor": "vagina",
+              "rotulo": "vagina"
+            },
+            {
+              "valor": "reto",
+              "rotulo": "reto"
+            },
+            {
+              "valor": "parede_pelvica",
+              "rotulo": "parede pélvica"
+            },
+            {
+              "valor": "parede_abdominal",
+              "rotulo": "parede abdominal"
+            }
+          ]
+        },
+        {
+          "id": "uretra_prostatica",
+          "rotulo": "Uretra prostática e próstata",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteOutro": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cistoprostatectomia", "exenteracao", "rtu"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp", "residual_ausente"]
+              }
+            ]
+          },
+          "ajuda": "Obrigatório quando há próstata na peça. Na RTU, preencher só se houver fragmentos de uretra prostática. A extensão pela uretra não muda o pT vesical.",
+          "opcoes": [
+            {
+              "valor": "nao_enviada",
+              "rotulo": "não representada na amostra"
+            },
+            {
+              "valor": "livre",
+              "rotulo": "livres de neoplasia"
+            },
+            {
+              "valor": "cis_uretra",
+              "rotulo": "carcinoma in situ na uretra prostática"
+            },
+            {
+              "valor": "cis_ductos",
+              "rotulo": "carcinoma in situ com extensão a ductos e ácinos prostáticos"
+            },
+            {
+              "valor": "estroma_uretra",
+              "rotulo": "invasão do estroma prostático a partir da uretra prostática"
+            }
+          ]
+        },
+        {
+          "id": "cis_associado",
+          "rotulo": "Carcinoma in situ associado",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp", "residual_ausente"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["cis"]
+              }
+            ]
+          },
+          "opcoes": [
+            {
+              "valor": "ausente",
+              "rotulo": "não identificado"
+            },
+            {
+              "valor": "unifocal",
+              "rotulo": "presente, unifocal"
+            },
+            {
+              "valor": "multifocal",
+              "rotulo": "presente, multifocal"
+            }
+          ]
+        },
+        {
+          "id": "ilv",
+          "rotulo": "Invasão linfovascular",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "tipo",
+            "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+          },
+          "opcoes": [
+            {
+              "valor": "nao_detectada",
+              "rotulo": "não detectada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "trg",
+          "rotulo": "Regressão tumoral",
+          "tipo": "unica",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tratamento_previo",
+                "contem": ["qt_neo"]
+              }
+            ]
+          },
+          "ajuda": "Opcional. TRG1: fibrose extensa sem células viáveis; TRG2: células residuais em menos de 50% do leito; TRG3: 50% ou mais.",
+          "opcoes": [
+            {
+              "valor": "trg1",
+              "rotulo": "TRG1 (sem células neoplásicas viáveis)"
+            },
+            {
+              "valor": "trg2",
+              "rotulo": "TRG2 (neoplasia residual em menos de 50% do leito)"
+            },
+            {
+              "valor": "trg3",
+              "rotulo": "TRG3 (neoplasia residual em 50% ou mais do leito)"
+            }
+          ]
+        },
+        {
+          "id": "margens",
+          "rotulo": "Margens cirúrgicas",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp", "residual_ausente"]
+              }
+            ]
+          },
+          "opcoes": [
+            {
+              "valor": "livres",
+              "rotulo": "livres"
+            },
+            {
+              "valor": "comprometidas",
+              "rotulo": "comprometidas"
+            }
+          ]
+        },
+        {
+          "id": "margens_quais",
+          "rotulo": "Margens comprometidas",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "separador": "lista",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp", "residual_ausente"]
+              },
+              {
+                "campo": "margens",
+                "igual": "comprometidas"
+              }
+            ]
+          },
+          "anexaEm": "margens",
+          "formato": " ({valor})",
+          "opcoes": [
+            {
+              "valor": "ureter_d",
+              "rotulo": "ureteral direita"
+            },
+            {
+              "valor": "ureter_e",
+              "rotulo": "ureteral esquerda"
+            },
+            {
+              "valor": "uretral",
+              "rotulo": "uretral"
+            },
+            {
+              "valor": "partes_moles",
+              "rotulo": "partes moles perivesicais"
+            },
+            {
+              "valor": "parede",
+              "rotulo": "parede vesical (cistectomia parcial)",
+              "texto": "parede vesical"
+            }
+          ]
+        },
+        {
+          "id": "margens_lesao",
+          "rotulo": "Lesão na margem",
+          "tipo": "multipla",
+          "nucleo": true,
+          "separador": "lista",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp", "residual_ausente"]
+              },
+              {
+                "campo": "margens",
+                "igual": "comprometidas"
+              }
+            ]
+          },
+          "anexaEm": "margens",
+          "formato": " por {valor}",
+          "opcoes": [
+            {
+              "valor": "invasivo",
+              "rotulo": "carcinoma invasivo"
+            },
+            {
+              "valor": "cis",
+              "rotulo": "carcinoma in situ"
+            },
+            {
+              "valor": "papilar",
+              "rotulo": "carcinoma papilar não invasivo"
+            }
+          ]
+        },
+        {
+          "id": "margens_obs",
+          "rotulo": "Status das margens ureterais e uretral",
+          "tipo": "texto",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp", "residual_ausente"]
+              },
+              {
+                "campo": "margens",
+                "igual": "livres"
+              }
+            ]
+          },
+          "anexaEm": "margens",
+          "formato": " ({valor})",
+          "ajuda": "Opcional. Exemplo: margem uretral com displasia urotelial."
+        },
+        {
+          "id": "linfonodos",
+          "rotulo": "Linfonodos regionais",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp"]
+              }
+            ]
+          },
+          "opcoes": [
+            {
+              "valor": "negativos",
+              "rotulo": "livres de neoplasia"
+            },
+            {
+              "valor": "positivos",
+              "rotulo": "comprometidos por carcinoma metastático"
+            },
+            {
+              "valor": "nao_enviados",
+              "rotulo": "não enviados ou não identificados"
+            }
+          ]
+        },
+        {
+          "id": "ln_total_neg",
+          "rotulo": "Número de linfonodos examinados",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp"]
+              },
+              {
+                "campo": "linfonodos",
+                "igual": "negativos"
+              }
+            ]
+          },
+          "anexaEm": "linfonodos",
+          "formato": " (0/{valor})"
+        },
+        {
+          "id": "ln_positivos",
+          "rotulo": "Número de linfonodos comprometidos",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp"]
+              },
+              {
+                "campo": "linfonodos",
+                "igual": "positivos"
+              }
+            ]
+          },
+          "anexaEm": "linfonodos",
+          "formato": " ({valor}",
+          "ajuda": "Um linfonodo da pelve verdadeira: N1; dois ou mais: N2."
+        },
+        {
+          "id": "ln_total",
+          "rotulo": "Número de linfonodos examinados",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp"]
+              },
+              {
+                "campo": "linfonodos",
+                "igual": "positivos"
+              }
+            ]
+          },
+          "anexaEm": "linfonodos",
+          "formato": "/{valor})"
+        },
+        {
+          "id": "ln_cadeias",
+          "rotulo": "Cadeias com metástase",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "separador": "lista",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp"]
+              },
+              {
+                "campo": "linfonodos",
+                "igual": "positivos"
+              }
+            ]
+          },
+          "anexaEm": "linfonodos",
+          "formato": "; cadeias acometidas: {valor}",
+          "ajuda": "Ilíaca comum define N3. Linfonodos acima da bifurcação aórtica são não regionais (M1a, no campo de metástase).",
+          "opcoes": [
+            {
+              "valor": "perivesical",
+              "rotulo": "perivesical"
+            },
+            {
+              "valor": "obturatoria",
+              "rotulo": "obturatória"
+            },
+            {
+              "valor": "iliaca_interna",
+              "rotulo": "ilíaca interna"
+            },
+            {
+              "valor": "iliaca_externa",
+              "rotulo": "ilíaca externa"
+            },
+            {
+              "valor": "presacral",
+              "rotulo": "pré-sacral"
+            },
+            {
+              "valor": "iliaca_comum",
+              "rotulo": "ilíaca comum"
+            }
+          ]
+        },
+        {
+          "id": "ln_maior",
+          "rotulo": "Maior depósito metastático",
+          "tipo": "numero",
+          "unidade": "cm",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp"]
+              },
+              {
+                "campo": "linfonodos",
+                "igual": "positivos"
+              }
+            ]
+          },
+          "anexaEm": "linfonodos",
+          "formato": "; maior depósito metastático de {valor}",
+          "ajuda": "Opcional."
+        },
+        {
+          "id": "ene",
+          "rotulo": "Extensão extranodal",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp"]
+              },
+              {
+                "campo": "linfonodos",
+                "igual": "positivos"
+              }
+            ]
+          },
+          "anexaEm": "linfonodos",
+          "formato": "; extensão extranodal {valor}",
+          "opcoes": [
+            {
+              "valor": "ausente",
+              "rotulo": "ausente"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "metastases",
+          "rotulo": "Metástase à distância",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp"]
+              }
+            ]
+          },
+          "ajuda": "Define o pM.",
+          "opcoes": [
+            {
+              "valor": "na",
+              "rotulo": "não se aplica"
+            },
+            {
+              "valor": "nao_informada",
+              "rotulo": "não informada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente, confirmada histologicamente",
+              "texto": "presente"
+            }
+          ]
+        },
+        {
+          "id": "met_sitios",
+          "rotulo": "Sítios de metástase",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "separador": "lista",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp"]
+              },
+              {
+                "campo": "metastases",
+                "igual": "presente"
+              }
+            ]
+          },
+          "anexaEm": "metastases",
+          "formato": " ({valor})",
+          "opcoes": [
+            {
+              "valor": "ln_nao_regional",
+              "rotulo": "linfonodo não regional"
+            },
+            {
+              "valor": "pulmao",
+              "rotulo": "pulmão"
+            },
+            {
+              "valor": "figado",
+              "rotulo": "fígado"
+            },
+            {
+              "valor": "osso",
+              "rotulo": "osso"
+            },
+            {
+              "valor": "peritonio",
+              "rotulo": "peritônio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Achados adicionais",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "achados",
+          "rotulo": "Achados adicionais",
+          "tipo": "multipla",
+          "permiteOutro": true,
+          "separador": "lista",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "displasia",
+              "rotulo": "displasia urotelial"
+            },
+            {
+              "valor": "aus",
+              "rotulo": "atipia urotelial de significado indeterminado"
+            },
+            {
+              "valor": "cistite_cistica",
+              "rotulo": "cistite cística e glandular"
+            },
+            {
+              "valor": "metaplasia_escamosa",
+              "rotulo": "metaplasia escamosa queratinizante"
+            },
+            {
+              "valor": "metaplasia_intestinal",
+              "rotulo": "metaplasia intestinal"
+            },
+            {
+              "valor": "adenoma_nefrogenico",
+              "rotulo": "adenoma nefrogênico"
+            },
+            {
+              "valor": "inflamacao",
+              "rotulo": "inflamação crônica e alterações reativas"
+            },
+            {
+              "valor": "granulomas_bcg",
+              "rotulo": "cistite granulomatosa (BCG)"
+            },
+            {
+              "valor": "pos_rt",
+              "rotulo": "alterações actínicas"
+            },
+            {
+              "valor": "cauterio",
+              "rotulo": "artefatos de termocoagulação"
+            },
+            {
+              "valor": "adenoca_prostata",
+              "rotulo": "adenocarcinoma de próstata incidental (descrito à parte)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Estadiamento patológico",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "pT",
+          "rotulo": "Tumor primário (pT)",
+          "rotuloLaudo": "Estadiamento patológico (pTNM, AJCC 8ª edição)",
+          "tipo": "calculado",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "tipo",
+            "naoEm": ["papiloma", "papiloma_inv", "punlmp"]
+          },
+          "prefixo": {
+            "padrao": "p",
+            "regras": [
+              {
+                "se": {
+                  "campo": "tratamento_previo",
+                  "contem": ["qt_neo", "radio"]
+                },
+                "valor": "yp"
+              }
+            ]
+          },
+          "semSugestao": "Informe o tipo histológico e a extensão da invasão para o cálculo.",
+          "ajuda": "Na RTU, a invasão da muscular própria sai como pT2, sem a/b. Carcinoma papilar não invasivo com carcinoma in situ associado sai como pTis.",
+          "opcoes": [
+            {
+              "valor": "TX",
+              "rotulo": "TX"
+            },
+            {
+              "valor": "T0",
+              "rotulo": "T0"
+            },
+            {
+              "valor": "Ta",
+              "rotulo": "Ta"
+            },
+            {
+              "valor": "Tis",
+              "rotulo": "Tis"
+            },
+            {
+              "valor": "T1",
+              "rotulo": "T1"
+            },
+            {
+              "valor": "T2",
+              "rotulo": "T2"
+            },
+            {
+              "valor": "T2a",
+              "rotulo": "T2a"
+            },
+            {
+              "valor": "T2b",
+              "rotulo": "T2b"
+            },
+            {
+              "valor": "T3a",
+              "rotulo": "T3a"
+            },
+            {
+              "valor": "T3b",
+              "rotulo": "T3b"
+            },
+            {
+              "valor": "T4a",
+              "rotulo": "T4a"
+            },
+            {
+              "valor": "T4b",
+              "rotulo": "T4b"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "campo": "tipo",
+                "igual": "residual_ausente"
+              },
+              "resultado": "T0",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "campo": "tipo",
+                "em": ["cup_bg", "cup_ag"]
+              },
+              "resultado": "Ta"
+            },
+            {
+              "se": {
+                "campo": "tipo",
+                "igual": "cis"
+              },
+              "resultado": "Tis"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "tipo",
+                    "em": ["cup_bg", "cup_ag"]
+                  },
+                  {
+                    "campo": "cis_associado",
+                    "em": ["unifocal", "multifocal"]
+                  }
+                ]
+              },
+              "resultado": "Tis"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "procedimento",
+                    "em": ["rtu", "biopsia"]
+                  },
+                  {
+                    "campo": "extensao_rtu",
+                    "igual": "indeterminada"
+                  }
+                ]
+              },
+              "resultado": "TX",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "procedimento",
+                    "em": ["rtu", "biopsia"]
+                  },
+                  {
+                    "campo": "tipo",
+                    "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+                  },
+                  {
+                    "campo": "extensao_rtu",
+                    "igual": "lp"
+                  }
+                ]
+              },
+              "resultado": "T1"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "procedimento",
+                    "em": ["rtu", "biopsia"]
+                  },
+                  {
+                    "campo": "tipo",
+                    "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+                  },
+                  {
+                    "campo": "extensao_rtu",
+                    "igual": "mp"
+                  }
+                ]
+              },
+              "resultado": "T2"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "procedimento",
+                    "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+                  },
+                  {
+                    "campo": "tipo",
+                    "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+                  },
+                  {
+                    "campo": "extensao",
+                    "igual": "lp"
+                  }
+                ]
+              },
+              "resultado": "T1"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "procedimento",
+                    "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+                  },
+                  {
+                    "campo": "tipo",
+                    "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+                  },
+                  {
+                    "campo": "extensao",
+                    "igual": "mp_int"
+                  }
+                ]
+              },
+              "resultado": "T2a"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "procedimento",
+                    "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+                  },
+                  {
+                    "campo": "tipo",
+                    "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+                  },
+                  {
+                    "campo": "extensao",
+                    "igual": "mp_ext"
+                  }
+                ]
+              },
+              "resultado": "T2b"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "procedimento",
+                    "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+                  },
+                  {
+                    "campo": "tipo",
+                    "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+                  },
+                  {
+                    "campo": "extensao",
+                    "igual": "peri_micro"
+                  }
+                ]
+              },
+              "resultado": "T3a"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "procedimento",
+                    "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+                  },
+                  {
+                    "campo": "tipo",
+                    "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+                  },
+                  {
+                    "campo": "extensao",
+                    "igual": "peri_macro"
+                  }
+                ]
+              },
+              "resultado": "T3b"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "procedimento",
+                    "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+                  },
+                  {
+                    "campo": "tipo",
+                    "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+                  },
+                  {
+                    "campo": "estruturas",
+                    "contem": ["prostata", "vesiculas", "utero", "vagina", "reto"]
+                  }
+                ]
+              },
+              "resultado": "T4a"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "procedimento",
+                    "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+                  },
+                  {
+                    "campo": "tipo",
+                    "em": ["cu_inv", "cu_inv_pap", "cec", "adeno", "cnepc", "cnegc"]
+                  },
+                  {
+                    "campo": "estruturas",
+                    "contem": ["parede_pelvica", "parede_abdominal"]
+                  }
+                ]
+              },
+              "resultado": "T4b"
+            }
+          ]
+        },
+        {
+          "id": "pN",
+          "rotulo": "Linfonodos regionais (pN)",
+          "tipo": "calculado",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp"]
+              }
+            ]
+          },
+          "prefixo": {
+            "padrao": "p",
+            "regras": [
+              {
+                "se": {
+                  "campo": "tratamento_previo",
+                  "contem": ["qt_neo", "radio"]
+                },
+                "valor": "yp"
+              }
+            ]
+          },
+          "anexaEm": "pT",
+          "formato": ", {valor}",
+          "semSugestao": "Informe os linfonodos regionais para o cálculo.",
+          "ajuda": "N1: um linfonodo da pelve verdadeira. N2: dois ou mais. N3: ilíaca comum.",
+          "opcoes": [
+            {
+              "valor": "NX",
+              "rotulo": "NX"
+            },
+            {
+              "valor": "N0",
+              "rotulo": "N0"
+            },
+            {
+              "valor": "N1",
+              "rotulo": "N1"
+            },
+            {
+              "valor": "N2",
+              "rotulo": "N2"
+            },
+            {
+              "valor": "N3",
+              "rotulo": "N3"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "campo": "linfonodos",
+                "igual": "nao_enviados"
+              },
+              "resultado": "NX",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "campo": "linfonodos",
+                "igual": "negativos"
+              },
+              "resultado": "N0",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "campo": "ln_positivos",
+                "maiorOuIgual": 1
+              },
+              "resultado": "N1"
+            },
+            {
+              "se": {
+                "campo": "ln_positivos",
+                "maiorOuIgual": 2
+              },
+              "resultado": "N2"
+            },
+            {
+              "se": {
+                "campo": "ln_cadeias",
+                "contem": ["iliaca_comum"]
+              },
+              "resultado": "N3"
+            }
+          ]
+        },
+        {
+          "id": "pM",
+          "rotulo": "Metástase à distância (pM)",
+          "tipo": "calculado",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "procedimento",
+                "em": ["cist_parcial", "cist_radical", "cistoprostatectomia", "exenteracao"]
+              },
+              {
+                "campo": "tipo",
+                "naoEm": ["papiloma", "papiloma_inv", "punlmp"]
+              }
+            ]
+          },
+          "prefixo": {
+            "padrao": "p"
+          },
+          "anexaEm": "pT",
+          "formato": ", {valor}",
+          "ajuda": "M1a: linfonodos não regionais. M1b: outras metástases à distância.",
+          "semSugestao": "Sem metástase confirmada. O pM não entra no laudo.",
+          "opcoes": [
+            {
+              "valor": "M1a",
+              "rotulo": "M1a"
+            },
+            {
+              "valor": "M1b",
+              "rotulo": "M1b"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "metastases",
+                    "igual": "presente"
+                  },
+                  {
+                    "campo": "met_sitios",
+                    "contem": ["ln_nao_regional"]
+                  }
+                ]
+              },
+              "resultado": "M1a"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "metastases",
+                    "igual": "presente"
+                  },
+                  {
+                    "campo": "met_sitios",
+                    "contem": ["pulmao", "figado", "osso", "peritonio", "__outro__"]
+                  }
+                ]
+              },
+              "resultado": "M1b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Nota",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "nota",
+          "rotulo": "Nota",
+          "tipo": "multipla",
+          "permiteOutro": true,
+          "separador": " ",
+          "ajuda": "Opcional. Cada item marcado entra como uma frase da nota.",
+          "opcoes": [
+            {
+              "valor": "sem_muscular",
+              "rotulo": "RTU sem muscular própria",
+              "texto": "A amostra não inclui muscular própria, o que impede avaliar invasão desse plano."
+            },
+            {
+              "valor": "diverticulo",
+              "rotulo": "tumor em divertículo",
+              "texto": "Tumor em divertículo vesical, que não tem muscular própria: a invasão além da lâmina própria corresponde a pT3."
+            },
+            {
+              "valor": "adiposo_rtu",
+              "rotulo": "tecido adiposo na RTU",
+              "texto": "Há invasão de tecido adiposo na amostra de RTU, cuja localização na parede vesical não é possível definir."
+            },
+            {
+              "valor": "pt1_rtu",
+              "rotulo": "estadiamento definitivo na cistectomia",
+              "texto": "O estadiamento definitivo depende do exame da peça de ressecção."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
