@@ -33,6 +33,14 @@
       "icone": "mama"
     },
     {
+      "id": "ovario-neoplasias",
+      "titulo": "Carcinoma e tumor borderline de ovário, tuba uterina e peritônio",
+      "orgao": "Ovário, tuba uterina e peritônio",
+      "procedimento": "Ressecção",
+      "arquivo": "ovario-neoplasias.json",
+      "icone": "ovario"
+    },
+    {
       "id": "estomago-resseccao",
       "titulo": "Carcinoma gástrico, ressecção",
       "orgao": "Estômago",
