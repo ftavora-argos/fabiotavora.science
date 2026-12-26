@@ -65,6 +65,14 @@
       "icone": "prostata"
     },
     {
+      "id": "bexiga-resseccao",
+      "titulo": "Carcinoma urotelial de bexiga, RTU e cistectomia",
+      "orgao": "Bexiga",
+      "procedimento": "RTU e cistectomia",
+      "arquivo": "bexiga-resseccao.json",
+      "icone": "bexiga"
+    },
+    {
       "id": "rim-nefrectomia",
       "titulo": "Carcinoma de células renais, nefrectomia",
       "orgao": "Rim",
