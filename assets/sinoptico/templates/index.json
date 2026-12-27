@@ -103,6 +103,14 @@
       "procedimento": "Nefrectomia",
       "arquivo": "rim-nefrectomia.json",
       "icone": "rim"
+    },
+    {
+      "id": "pancreas-resseccao",
+      "titulo": "Carcinoma do pâncreas exócrino, ressecção",
+      "orgao": "Pâncreas",
+      "procedimento": "Pancreatectomia",
+      "arquivo": "pancreas-resseccao.json",
+      "icone": "pancreas"
     }
   ]
 }

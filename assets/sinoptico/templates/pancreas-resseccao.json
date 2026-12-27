@@ -1,0 +1,1175 @@
+{
+  "meta": {
+    "id": "pancreas-resseccao",
+    "titulo": "Carcinoma do pâncreas exócrino, ressecção",
+    "orgao": "Pâncreas",
+    "procedimento": "Pancreatectomia",
+    "fonte": "Modelo Argos Laboratório",
+    "versao": "0.1.0",
+    "revisao": "2026-12-27",
+    "estadiamento": "pTNM, AJCC 8ª edição"
+  },
+  "variaveis": [
+    {
+      "id": "tam",
+      "maiorDe": ["tam1", "tam2", "tam3"]
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "Peça e tumor",
+      "cabecalhoLaudo": "Relatório sinóptico (CAP/NCCN):",
+      "cabecalhoDestaque": true,
+      "campos": [
+        {
+          "id": "procedimento",
+          "rotulo": "Procedimento",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteOutro": true,
+          "opcoes": [
+            {
+              "valor": "gdp",
+              "rotulo": "gastroduodenopancreatectomia (Whipple)",
+              "texto": "gastroduodenopancreatectomia"
+            },
+            {
+              "valor": "dpp",
+              "rotulo": "duodenopancreatectomia com preservação do piloro"
+            },
+            {
+              "valor": "distal",
+              "rotulo": "pancreatectomia corpo-caudal"
+            },
+            {
+              "valor": "distal_esplen",
+              "rotulo": "pancreatectomia corpo-caudal com esplenectomia"
+            },
+            {
+              "valor": "total",
+              "rotulo": "pancreatectomia total"
+            },
+            {
+              "valor": "central",
+              "rotulo": "pancreatectomia central (segmentar)"
+            },
+            {
+              "valor": "enucleacao",
+              "rotulo": "enucleação"
+            }
+          ]
+        },
+        {
+          "id": "resseccao_vascular",
+          "rotulo": "Ressecção vascular em conjunto",
+          "tipo": "multipla",
+          "anexaEm": "procedimento",
+          "formato": ", com ressecção de {valor}",
+          "separador": "lista",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "vms",
+              "rotulo": "veia mesentérica superior",
+              "texto": "segmento da veia mesentérica superior"
+            },
+            {
+              "valor": "porta",
+              "rotulo": "veia porta",
+              "texto": "segmento da veia porta"
+            },
+            {
+              "valor": "arterial",
+              "rotulo": "segmento arterial"
+            }
+          ]
+        },
+        {
+          "id": "localizacao",
+          "rotulo": "Localização do tumor",
+          "tipo": "multipla",
+          "nucleo": true,
+          "separador": "lista",
+          "permiteOutro": true,
+          "opcoes": [
+            {
+              "valor": "cabeca",
+              "rotulo": "cabeça do pâncreas",
+              "texto": "cabeça"
+            },
+            {
+              "valor": "uncinado",
+              "rotulo": "processo uncinado"
+            },
+            {
+              "valor": "colo",
+              "rotulo": "colo do pâncreas",
+              "texto": "colo"
+            },
+            {
+              "valor": "corpo",
+              "rotulo": "corpo do pâncreas",
+              "texto": "corpo"
+            },
+            {
+              "valor": "cauda",
+              "rotulo": "cauda do pâncreas",
+              "texto": "cauda"
+            }
+          ]
+        },
+        {
+          "id": "focalidade",
+          "rotulo": "Focalidade do tumor",
+          "tipo": "unica",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "unifocal",
+              "rotulo": "unifocal"
+            },
+            {
+              "valor": "multifocal",
+              "rotulo": "multifocal"
+            }
+          ]
+        },
+        {
+          "id": "tam1",
+          "rotulo": "Tamanho do tumor: 1ª dimensão (cm)",
+          "rotuloLaudo": "Tamanho do tumor",
+          "tipo": "numero",
+          "nucleo": true,
+          "sufixoLaudo": " cm",
+          "visivelSe": {
+            "nao": {
+              "campo": "extensao",
+              "contem": ["sem_residual"]
+            }
+          },
+          "ajuda": "A maior das três dimensões define pT1 a pT3. Em carcinoma associado a IPMN ou neoplasia cística mucinosa, medir só o componente invasivo. Após neoadjuvância, a medida macroscópica pode superestimar o tumor viável: confirmar na microscopia."
+        },
+        {
+          "id": "tam2",
+          "rotulo": "2ª dimensão (cm)",
+          "tipo": "numero",
+          "anexaEm": "tam1",
+          "formato": " x {valor}",
+          "visivelSe": {
+            "nao": {
+              "campo": "extensao",
+              "contem": ["sem_residual"]
+            }
+          }
+        },
+        {
+          "id": "tam3",
+          "rotulo": "3ª dimensão (cm)",
+          "tipo": "numero",
+          "anexaEm": "tam1",
+          "formato": " x {valor}",
+          "visivelSe": {
+            "nao": {
+              "campo": "extensao",
+              "contem": ["sem_residual"]
+            }
+          }
+        },
+        {
+          "id": "tamanho_obs",
+          "rotulo": "Observação sobre a medida",
+          "tipo": "texto",
+          "anexaEm": "tam1",
+          "formato": " ({valor})",
+          "visivelSe": {
+            "nao": {
+              "campo": "extensao",
+              "contem": ["sem_residual"]
+            }
+          },
+          "ajuda": "Opcional. Exemplo: componente invasivo; neoplasia cística total de 4,5 cm."
+        },
+        {
+          "id": "tipo",
+          "rotulo": "Tipo histológico",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteOutro": true,
+          "ajuda": "Classificação da OMS, 5ª edição (2019). Tumores neuroendócrinos bem diferenciados têm protocolo próprio.",
+          "opcoes": [
+            {
+              "valor": "ductal",
+              "rotulo": "adenocarcinoma ductal",
+              "texto": "adenocarcinoma ductal do pâncreas"
+            },
+            {
+              "valor": "ipmn_inv",
+              "rotulo": "carcinoma associado a IPMN",
+              "texto": "adenocarcinoma ductal associado a neoplasia mucinosa papilífera intraductal (IPMN)"
+            },
+            {
+              "valor": "mcn_inv",
+              "rotulo": "carcinoma associado a neoplasia cística mucinosa",
+              "texto": "adenocarcinoma associado a neoplasia cística mucinosa"
+            },
+            {
+              "valor": "itpn_inv",
+              "rotulo": "carcinoma associado a ITPN",
+              "texto": "adenocarcinoma associado a neoplasia tubulopapilífera intraductal (ITPN)"
+            },
+            {
+              "valor": "coloide",
+              "rotulo": "carcinoma coloide"
+            },
+            {
+              "valor": "adenoescamoso",
+              "rotulo": "carcinoma adenoescamoso"
+            },
+            {
+              "valor": "pouco_coeso",
+              "rotulo": "carcinoma pouco coeso, incluindo células em anel de sinete",
+              "texto": "carcinoma pouco coeso"
+            },
+            {
+              "valor": "medular",
+              "rotulo": "carcinoma medular"
+            },
+            {
+              "valor": "hepatoide",
+              "rotulo": "carcinoma hepatoide"
+            },
+            {
+              "valor": "indiferenciado",
+              "rotulo": "carcinoma indiferenciado"
+            },
+            {
+              "valor": "osteoclastos",
+              "rotulo": "carcinoma indiferenciado com células gigantes do tipo osteoclasto"
+            },
+            {
+              "valor": "acinar",
+              "rotulo": "carcinoma de células acinares"
+            },
+            {
+              "valor": "acinar_misto",
+              "rotulo": "carcinoma misto acinar-ductal ou acinar-neuroendócrino"
+            },
+            {
+              "valor": "pancreatoblastoma",
+              "rotulo": "pancreatoblastoma"
+            },
+            {
+              "valor": "nspp",
+              "rotulo": "neoplasia sólida pseudopapilífera"
+            },
+            {
+              "valor": "precursor_alto_grau",
+              "rotulo": "neoplasia precursora com displasia de alto grau, sem invasão"
+            }
+          ]
+        },
+        {
+          "id": "tipo_compl",
+          "rotulo": "Complemento do tipo histológico",
+          "tipo": "texto",
+          "anexaEm": "tipo",
+          "formato": ", {valor}",
+          "ajuda": "Opcional. Exemplo: com componente coloide de 30%; IPMN do tipo intestinal."
+        },
+        {
+          "id": "grau",
+          "rotulo": "Grau histológico",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "tipo",
+            "em": ["ductal", "ipmn_inv", "mcn_inv", "itpn_inv", "adenoescamoso"]
+          },
+          "ajuda": "Pela formação de glândulas, na área de pior diferenciação. Pós-neoadjuvância, o grau pode não ser avaliável.",
+          "opcoes": [
+            {
+              "valor": "g1",
+              "rotulo": "bem diferenciado (G1)"
+            },
+            {
+              "valor": "g2",
+              "rotulo": "moderadamente diferenciado (G2)"
+            },
+            {
+              "valor": "g3",
+              "rotulo": "pouco diferenciado (G3)"
+            },
+            {
+              "valor": "gx",
+              "rotulo": "não avaliável"
+            }
+          ]
+        },
+        {
+          "id": "extensao",
+          "rotulo": "Extensão do tumor",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "separador": "lista",
+          "ajuda": "Só o envolvimento do tronco celíaco, da artéria mesentérica superior ou da artéria hepática comum define pT4. Veia porta, veia mesentérica superior, duodeno, ampola, colédoco e órgãos vizinhos não mudam o pT.",
+          "opcoes": [
+            {
+              "valor": "limitado",
+              "rotulo": "limitado ao pâncreas",
+              "exclusiva": true
+            },
+            {
+              "valor": "peripancreatico",
+              "rotulo": "tecidos moles peripancreáticos",
+              "texto": "invasão de tecidos moles peripancreáticos"
+            },
+            {
+              "valor": "duodeno",
+              "rotulo": "duodeno ou ampola",
+              "texto": "invasão do duodeno ou da ampola de Vater"
+            },
+            {
+              "valor": "coledoco",
+              "rotulo": "colédoco intrapancreático",
+              "texto": "invasão do colédoco intrapancreático"
+            },
+            {
+              "valor": "vms_porta",
+              "rotulo": "veia mesentérica superior ou porta",
+              "texto": "invasão da parede da veia mesentérica superior ou porta"
+            },
+            {
+              "valor": "estomago",
+              "rotulo": "estômago",
+              "texto": "invasão do estômago"
+            },
+            {
+              "valor": "baco",
+              "rotulo": "baço",
+              "texto": "invasão do baço"
+            },
+            {
+              "valor": "adrenal",
+              "rotulo": "adrenal",
+              "texto": "invasão da adrenal"
+            },
+            {
+              "valor": "colon",
+              "rotulo": "cólon ou mesocólon",
+              "texto": "invasão do cólon ou mesocólon"
+            },
+            {
+              "valor": "arterias",
+              "rotulo": "tronco celíaco, artéria mesentérica superior ou hepática comum",
+              "texto": "envolvimento do tronco celíaco, da artéria mesentérica superior ou da artéria hepática comum"
+            },
+            {
+              "valor": "sem_residual",
+              "rotulo": "sem carcinoma residual (pós-neoadjuvância)",
+              "texto": "sem carcinoma residual",
+              "exclusiva": true
+            }
+          ]
+        },
+        {
+          "id": "neoadjuvante",
+          "rotulo": "Tratamento neoadjuvante",
+          "tipo": "unica",
+          "nucleo": true,
+          "opcoes": [
+            {
+              "valor": "nao_realizado",
+              "rotulo": "não realizado"
+            },
+            {
+              "valor": "nao_informado",
+              "rotulo": "não informado"
+            },
+            {
+              "valor": "realizado",
+              "rotulo": "realizado"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "rotulo": "Resposta ao tratamento",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "neoadjuvante",
+            "igual": "realizado"
+          },
+          "anexaEm": "neoadjuvante",
+          "formato": ", {valor}",
+          "ajuda": "Escala CAP (Ryan modificada). Considera só o carcinoma viável; lagos de muco acelulares e fibrose não contam como tumor.",
+          "opcoes": [
+            {
+              "valor": "0",
+              "rotulo": "0: sem células tumorais viáveis",
+              "texto": "escore de regressão tumoral 0 (resposta completa)"
+            },
+            {
+              "valor": "1",
+              "rotulo": "1: células isoladas ou pequenos grupos",
+              "texto": "escore de regressão tumoral 1 (resposta quase completa)"
+            },
+            {
+              "valor": "2",
+              "rotulo": "2: carcinoma residual com regressão evidente",
+              "texto": "escore de regressão tumoral 2 (resposta parcial)"
+            },
+            {
+              "valor": "3",
+              "rotulo": "3: resposta mínima ou ausente",
+              "texto": "escore de regressão tumoral 3 (resposta pobre ou ausente)"
+            }
+          ]
+        },
+        {
+          "id": "margens",
+          "rotulo": "Margens cirúrgicas",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteNaoAvaliavel": true,
+          "ajuda": "Comprometida: carcinoma na margem tingida. A distância de menos de 1 mm é relatada à parte, no campo de distância, e pode ser comentada na nota.",
+          "opcoes": [
+            {
+              "valor": "livres",
+              "rotulo": "livres"
+            },
+            {
+              "valor": "comprometidas",
+              "rotulo": "comprometidas"
+            }
+          ]
+        },
+        {
+          "id": "margem_dist",
+          "rotulo": "Distância da margem mais próxima",
+          "tipo": "numero",
+          "unidade": "mm",
+          "visivelSe": {
+            "campo": "margens",
+            "igual": "livres"
+          },
+          "anexaEm": "margens",
+          "formato": ", carcinoma a {valor}",
+          "ajuda": "Recomendado."
+        },
+        {
+          "id": "margem_proxima",
+          "rotulo": "Margem mais próxima",
+          "tipo": "unica",
+          "permiteOutro": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "margens",
+                "igual": "livres"
+              },
+              {
+                "campo": "margem_dist",
+                "preenchido": true
+              }
+            ]
+          },
+          "anexaEm": "margens",
+          "formato": " da margem {valor}",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "colo",
+              "rotulo": "do colo pancreático (parenquimatosa)",
+              "texto": "do colo pancreático"
+            },
+            {
+              "valor": "uncinada",
+              "rotulo": "uncinada (retroperitoneal, da AMS)",
+              "texto": "uncinada"
+            },
+            {
+              "valor": "vms",
+              "rotulo": "do sulco da veia mesentérica superior",
+              "texto": "do sulco da veia mesentérica superior"
+            },
+            {
+              "valor": "posterior",
+              "rotulo": "posterior"
+            },
+            {
+              "valor": "coledoco",
+              "rotulo": "do colédoco"
+            },
+            {
+              "valor": "proximal",
+              "rotulo": "proximal (gástrica ou duodenal)",
+              "texto": "proximal"
+            },
+            {
+              "valor": "distal",
+              "rotulo": "distal (jejunal)",
+              "texto": "distal"
+            },
+            {
+              "valor": "parenquimatosa",
+              "rotulo": "parenquimatosa proximal (corpo-caudal)",
+              "texto": "parenquimatosa proximal"
+            }
+          ]
+        },
+        {
+          "id": "margens_quais",
+          "rotulo": "Margens comprometidas",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "separador": "lista",
+          "visivelSe": {
+            "campo": "margens",
+            "igual": "comprometidas"
+          },
+          "anexaEm": "margens",
+          "formato": " ({valor})",
+          "opcoes": [
+            {
+              "valor": "colo",
+              "rotulo": "colo pancreático (parenquimatosa)",
+              "texto": "margem do colo pancreático"
+            },
+            {
+              "valor": "uncinada",
+              "rotulo": "uncinada (retroperitoneal, da AMS)",
+              "texto": "margem uncinada"
+            },
+            {
+              "valor": "vms",
+              "rotulo": "sulco da veia mesentérica superior",
+              "texto": "margem do sulco da veia mesentérica superior"
+            },
+            {
+              "valor": "posterior",
+              "rotulo": "posterior",
+              "texto": "margem posterior"
+            },
+            {
+              "valor": "coledoco",
+              "rotulo": "colédoco",
+              "texto": "margem do colédoco"
+            },
+            {
+              "valor": "proximal",
+              "rotulo": "proximal (gástrica ou duodenal)",
+              "texto": "margem proximal"
+            },
+            {
+              "valor": "distal",
+              "rotulo": "distal (jejunal)",
+              "texto": "margem distal"
+            },
+            {
+              "valor": "parenquimatosa",
+              "rotulo": "parenquimatosa proximal (corpo-caudal)",
+              "texto": "margem parenquimatosa proximal"
+            },
+            {
+              "valor": "vascular",
+              "rotulo": "vascular (veia ressecada)",
+              "texto": "margem vascular"
+            }
+          ]
+        },
+        {
+          "id": "margem_displasia",
+          "rotulo": "Displasia de alto grau na margem",
+          "tipo": "unica",
+          "ajuda": "Opcional. PanIN ou IPMN de alto grau na margem parenquimatosa ou do colédoco.",
+          "opcoes": [
+            {
+              "valor": "ausente",
+              "rotulo": "ausente"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "ilv",
+          "rotulo": "Invasão linfovascular",
+          "tipo": "unica",
+          "nucleo": true,
+          "opcoes": [
+            {
+              "valor": "nao_detectada",
+              "rotulo": "não detectada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "perineural",
+          "rotulo": "Invasão perineural",
+          "tipo": "unica",
+          "nucleo": true,
+          "opcoes": [
+            {
+              "valor": "nao_detectada",
+              "rotulo": "não detectada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "linfonodos",
+          "rotulo": "Linfonodos regionais",
+          "tipo": "unica",
+          "nucleo": true,
+          "ajuda": "Recomenda-se examinar pelo menos 12 linfonodos.",
+          "opcoes": [
+            {
+              "valor": "negativos",
+              "rotulo": "livres de neoplasia"
+            },
+            {
+              "valor": "positivos",
+              "rotulo": "comprometidos por carcinoma metastático"
+            },
+            {
+              "valor": "nao_enviados",
+              "rotulo": "não enviados ou não identificados"
+            }
+          ]
+        },
+        {
+          "id": "ln_total_neg",
+          "rotulo": "Número de linfonodos examinados",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "negativos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": " (0/{valor})"
+        },
+        {
+          "id": "ln_positivos",
+          "rotulo": "Número de linfonodos comprometidos",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": " ({valor}",
+          "ajuda": "Define pN1 (1 a 3) ou pN2 (4 ou mais)."
+        },
+        {
+          "id": "ln_total",
+          "rotulo": "Número de linfonodos examinados",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": "/{valor})"
+        },
+        {
+          "id": "ln_maior",
+          "rotulo": "Maior foco metastático",
+          "tipo": "numero",
+          "unidade": "cm",
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": "; maior foco metastático de {valor}",
+          "ajuda": "Opcional."
+        },
+        {
+          "id": "ene",
+          "rotulo": "Extensão extranodal",
+          "tipo": "unica",
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": "; extensão extranodal {valor}",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "ausente",
+              "rotulo": "ausente"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "metastases",
+          "rotulo": "Metástase à distância",
+          "tipo": "unica",
+          "nucleo": true,
+          "ajuda": "Define o pM. Citologia peritoneal positiva também é pM1.",
+          "opcoes": [
+            {
+              "valor": "na",
+              "rotulo": "não se aplica"
+            },
+            {
+              "valor": "nao_informada",
+              "rotulo": "não informada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente, confirmada histológica ou citologicamente",
+              "texto": "presente"
+            }
+          ]
+        },
+        {
+          "id": "met_sitios",
+          "rotulo": "Sítios de metástase",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "visivelSe": {
+            "campo": "metastases",
+            "igual": "presente"
+          },
+          "anexaEm": "metastases",
+          "formato": " ({valor})",
+          "opcoes": [
+            {
+              "valor": "figado",
+              "rotulo": "fígado"
+            },
+            {
+              "valor": "peritonio",
+              "rotulo": "peritônio"
+            },
+            {
+              "valor": "citologia",
+              "rotulo": "citologia peritoneal positiva"
+            },
+            {
+              "valor": "pulmao",
+              "rotulo": "pulmão"
+            },
+            {
+              "valor": "linfonodo_nao_regional",
+              "rotulo": "linfonodo não regional"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Achados adicionais",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "precursora",
+          "rotulo": "Lesão precursora",
+          "tipo": "multipla",
+          "separador": "lista",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "nao_identificada",
+              "rotulo": "não identificada",
+              "texto": "lesão precursora não identificada",
+              "exclusiva": true
+            },
+            {
+              "valor": "panin_ag",
+              "rotulo": "PanIN de alto grau"
+            },
+            {
+              "valor": "panin_bg",
+              "rotulo": "PanIN de baixo grau"
+            },
+            {
+              "valor": "ipmn_bg",
+              "rotulo": "IPMN com displasia de baixo grau"
+            },
+            {
+              "valor": "ipmn_ag",
+              "rotulo": "IPMN com displasia de alto grau"
+            },
+            {
+              "valor": "mcn",
+              "rotulo": "neoplasia cística mucinosa"
+            },
+            {
+              "valor": "itpn",
+              "rotulo": "neoplasia tubulopapilífera intraductal"
+            }
+          ]
+        },
+        {
+          "id": "ipmn_subtipo",
+          "rotulo": "Subtipo epitelial do IPMN",
+          "tipo": "unica",
+          "visivelSe": {
+            "campo": "precursora",
+            "contem": ["ipmn_bg", "ipmn_ag"]
+          },
+          "anexaEm": "precursora",
+          "formato": " ({valor})",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "gastrico",
+              "rotulo": "tipo gástrico"
+            },
+            {
+              "valor": "intestinal",
+              "rotulo": "tipo intestinal"
+            },
+            {
+              "valor": "pancreatobiliar",
+              "rotulo": "tipo pancreatobiliar"
+            }
+          ]
+        },
+        {
+          "id": "pancreas_nao_neo",
+          "rotulo": "Pâncreas não neoplásico",
+          "tipo": "multipla",
+          "permiteOutro": true,
+          "separador": "lista",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "sem_alt",
+              "rotulo": "sem alterações significativas",
+              "texto": "pâncreas não neoplásico sem alterações significativas",
+              "exclusiva": true
+            },
+            {
+              "valor": "pancreatite_cronica",
+              "rotulo": "pancreatite crônica"
+            },
+            {
+              "valor": "atrofia",
+              "rotulo": "atrofia acinar com fibrose (pancreatite obstrutiva)"
+            },
+            {
+              "valor": "autoimune",
+              "rotulo": "pancreatite autoimune"
+            },
+            {
+              "valor": "esteatose",
+              "rotulo": "lipomatose"
+            }
+          ]
+        },
+        {
+          "id": "outros",
+          "rotulo": "Outros achados (texto livre)",
+          "tipo": "texto",
+          "rotuloLaudo": "Outros achados",
+          "ajuda": "Opcional. Exemplo: baço sem alterações; vesícula biliar com colecistite crônica."
+        }
+      ]
+    },
+    {
+      "titulo": "Estadiamento patológico",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "pT",
+          "rotulo": "Tumor primário (pT)",
+          "rotuloLaudo": "Estadiamento patológico (pTNM, AJCC 8ª edição)",
+          "tipo": "calculado",
+          "nucleo": true,
+          "prefixo": {
+            "padrao": "p",
+            "regras": [
+              {
+                "se": {
+                  "campo": "neoadjuvante",
+                  "igual": "realizado"
+                },
+                "valor": "yp"
+              }
+            ]
+          },
+          "semSugestao": "Informe o tamanho do tumor e a extensão para o cálculo.",
+          "ajuda": "Tis: displasia de alto grau sem invasão. T1a até 0,5 cm; T1b mais de 0,5 até 1 cm; T1c mais de 1 até 2 cm; T2 mais de 2 até 4 cm; T3 mais de 4 cm. T4: tronco celíaco, artéria mesentérica superior ou hepática comum, qualquer tamanho. T0 após neoadjuvância sem carcinoma residual.",
+          "opcoes": [
+            {
+              "valor": "TX",
+              "rotulo": "TX"
+            },
+            {
+              "valor": "T0",
+              "rotulo": "T0"
+            },
+            {
+              "valor": "Tis",
+              "rotulo": "Tis"
+            },
+            {
+              "valor": "T1a",
+              "rotulo": "T1a"
+            },
+            {
+              "valor": "T1b",
+              "rotulo": "T1b"
+            },
+            {
+              "valor": "T1c",
+              "rotulo": "T1c"
+            },
+            {
+              "valor": "T2",
+              "rotulo": "T2"
+            },
+            {
+              "valor": "T3",
+              "rotulo": "T3"
+            },
+            {
+              "valor": "T4",
+              "rotulo": "T4"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "campo": "extensao",
+                "contem": ["sem_residual"]
+              },
+              "resultado": "T0",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "campo": "tipo",
+                "igual": "precursor_alto_grau"
+              },
+              "resultado": "Tis",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "campo": "extensao",
+                "contem": ["arterias"]
+              },
+              "resultado": "T4",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "campo": "tam",
+                "menorOuIgual": 0.5
+              },
+              "resultado": "T1a"
+            },
+            {
+              "se": {
+                "campo": "tam",
+                "maiorQue": 0.5,
+                "menorOuIgual": 1
+              },
+              "resultado": "T1b"
+            },
+            {
+              "se": {
+                "campo": "tam",
+                "maiorQue": 1,
+                "menorOuIgual": 2
+              },
+              "resultado": "T1c"
+            },
+            {
+              "se": {
+                "campo": "tam",
+                "maiorQue": 2,
+                "menorOuIgual": 4
+              },
+              "resultado": "T2"
+            },
+            {
+              "se": {
+                "campo": "tam",
+                "maiorQue": 4
+              },
+              "resultado": "T3"
+            }
+          ]
+        },
+        {
+          "id": "pN",
+          "rotulo": "Linfonodos regionais (pN)",
+          "tipo": "calculado",
+          "nucleo": true,
+          "prefixo": {
+            "padrao": "p",
+            "regras": [
+              {
+                "se": {
+                  "campo": "neoadjuvante",
+                  "igual": "realizado"
+                },
+                "valor": "yp"
+              }
+            ]
+          },
+          "anexaEm": "pT",
+          "formato": ", {valor}",
+          "semSugestao": "Informe os linfonodos regionais para o cálculo.",
+          "ajuda": "N0: sem metástase. N1: 1 a 3 linfonodos. N2: 4 ou mais.",
+          "opcoes": [
+            {
+              "valor": "NX",
+              "rotulo": "NX"
+            },
+            {
+              "valor": "N0",
+              "rotulo": "N0"
+            },
+            {
+              "valor": "N1",
+              "rotulo": "N1"
+            },
+            {
+              "valor": "N2",
+              "rotulo": "N2"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "campo": "linfonodos",
+                "igual": "nao_enviados"
+              },
+              "resultado": "NX",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "campo": "linfonodos",
+                "igual": "negativos"
+              },
+              "resultado": "N0",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "positivos"
+                  },
+                  {
+                    "campo": "ln_positivos",
+                    "maiorOuIgual": 1,
+                    "menorOuIgual": 3
+                  }
+                ]
+              },
+              "resultado": "N1"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "positivos"
+                  },
+                  {
+                    "campo": "ln_positivos",
+                    "maiorOuIgual": 4
+                  }
+                ]
+              },
+              "resultado": "N2"
+            }
+          ]
+        },
+        {
+          "id": "pM",
+          "rotulo": "Metástase à distância (pM)",
+          "tipo": "calculado",
+          "prefixo": {
+            "padrao": "p"
+          },
+          "anexaEm": "pT",
+          "formato": ", {valor}",
+          "ajuda": "Calculado a partir das metástases à distância.",
+          "semSugestao": "Sem metástase confirmada. O pM não entra no laudo.",
+          "opcoes": [
+            {
+              "valor": "M1",
+              "rotulo": "M1"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "campo": "metastases",
+                "igual": "presente"
+              },
+              "resultado": "M1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Nota",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "nota",
+          "rotulo": "Nota",
+          "tipo": "multipla",
+          "permiteOutro": true,
+          "separador": " ",
+          "ajuda": "Opcional. Cada item marcado entra como uma frase da nota.",
+          "opcoes": [
+            {
+              "valor": "margem_1mm",
+              "rotulo": "carcinoma a menos de 1 mm da margem",
+              "texto": "O carcinoma dista menos de 1 mm da margem; essa distância é considerada R1 em parte da literatura (critério de 1 mm)."
+            },
+            {
+              "valor": "ngs",
+              "rotulo": "sugerir perfil molecular",
+              "texto": "Sugerimos perfil molecular do tumor (incluindo KRAS, BRCA1/2, PALB2, NTRK e instabilidade de microssatélites) conforme indicação clínica."
+            },
+            {
+              "valor": "germinativo",
+              "rotulo": "sugerir teste germinativo",
+              "texto": "Recomenda-se teste genético germinativo para todo paciente com adenocarcinoma de pâncreas."
+            },
+            {
+              "valor": "medida_pos_qt",
+              "rotulo": "medida após neoadjuvância",
+              "texto": "Após tratamento neoadjuvante, o tamanho do tumor foi estimado pela extensão do carcinoma viável na microscopia."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
