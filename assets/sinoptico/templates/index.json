@@ -103,6 +103,14 @@
       "procedimento": "Nefrectomia",
       "arquivo": "rim-nefrectomia.json",
       "icone": "rim"
+    },
+    {
+      "id": "esofago-resseccao",
+      "titulo": "Carcinoma do esôfago e da junção esofagogástrica, ressecção",
+      "orgao": "Esôfago e junção esofagogástrica",
+      "procedimento": "Esofagectomia ou ressecção endoscópica",
+      "arquivo": "esofago-resseccao.json",
+      "icone": "esofago"
     }
   ]
 }

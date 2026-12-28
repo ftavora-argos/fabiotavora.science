@@ -1,0 +1,1161 @@
+{
+  "meta": {
+    "id": "esofago-resseccao",
+    "titulo": "Carcinoma do esôfago e da junção esofagogástrica, ressecção",
+    "orgao": "Esôfago e junção esofagogástrica",
+    "procedimento": "Esofagectomia ou ressecção endoscópica",
+    "fonte": "Modelo Argos Laboratório",
+    "versao": "0.1.0",
+    "revisao": "2026-12-28",
+    "estadiamento": "pTNM, AJCC 8ª edição"
+  },
+  "secoes": [
+    {
+      "titulo": "Peça e tumor",
+      "cabecalhoLaudo": "Relatório sinóptico (CAP/NCCN):",
+      "cabecalhoDestaque": true,
+      "campos": [
+        {
+          "id": "procedimento",
+          "rotulo": "Procedimento",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteOutro": true,
+          "opcoes": [
+            {
+              "valor": "esofagectomia",
+              "rotulo": "esofagectomia"
+            },
+            {
+              "valor": "esofagogastrectomia",
+              "rotulo": "esofagogastrectomia"
+            },
+            {
+              "valor": "gastrectomia_total",
+              "rotulo": "gastrectomia total com esofagectomia distal",
+              "texto": "gastrectomia total com ressecção do esôfago distal"
+            },
+            {
+              "valor": "rem",
+              "rotulo": "ressecção endoscópica da mucosa"
+            },
+            {
+              "valor": "dse",
+              "rotulo": "dissecção endoscópica da submucosa"
+            }
+          ]
+        },
+        {
+          "id": "localizacao",
+          "rotulo": "Localização do tumor",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteOutro": true,
+          "ajuda": "A localização é pelo epicentro do tumor. Tumor com epicentro no estômago a mais de 2 cm da junção esofagogástrica usa o protocolo gástrico.",
+          "opcoes": [
+            {
+              "valor": "cervical",
+              "rotulo": "esôfago cervical"
+            },
+            {
+              "valor": "superior",
+              "rotulo": "esôfago torácico superior"
+            },
+            {
+              "valor": "medio",
+              "rotulo": "esôfago torácico médio"
+            },
+            {
+              "valor": "inferior",
+              "rotulo": "esôfago torácico inferior"
+            },
+            {
+              "valor": "jeg",
+              "rotulo": "junção esofagogástrica"
+            }
+          ]
+        },
+        {
+          "id": "jeg_relacao",
+          "rotulo": "Relação com a junção esofagogástrica",
+          "tipo": "unica",
+          "visivelSe": {
+            "campo": "localizacao",
+            "igual": "jeg"
+          },
+          "anexaEm": "localizacao",
+          "formato": ", {valor}",
+          "ajuda": "Opcional. Epicentro até 2 cm abaixo da junção é estadiado como esôfago.",
+          "opcoes": [
+            {
+              "valor": "acima",
+              "rotulo": "epicentro acima da junção",
+              "texto": "epicentro acima da junção"
+            },
+            {
+              "valor": "na_jeg",
+              "rotulo": "epicentro na junção",
+              "texto": "epicentro na junção"
+            },
+            {
+              "valor": "abaixo",
+              "rotulo": "epicentro até 2 cm abaixo da junção",
+              "texto": "epicentro no estômago proximal, até 2 cm da junção"
+            }
+          ]
+        },
+        {
+          "id": "jeg_dist",
+          "rotulo": "Distância do epicentro à junção",
+          "tipo": "numero",
+          "unidade": "cm",
+          "visivelSe": {
+            "campo": "localizacao",
+            "igual": "jeg"
+          },
+          "anexaEm": "localizacao",
+          "formato": " ({valor} cm)",
+          "ajuda": "Opcional."
+        },
+        {
+          "id": "focalidade",
+          "rotulo": "Focalidade do tumor",
+          "tipo": "unica",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "unifocal",
+              "rotulo": "unifocal"
+            },
+            {
+              "valor": "multifocal",
+              "rotulo": "multifocal"
+            }
+          ]
+        },
+        {
+          "id": "tam1",
+          "rotulo": "Tamanho do tumor: 1ª dimensão (cm)",
+          "rotuloLaudo": "Tamanho do tumor",
+          "tipo": "numero",
+          "nucleo": true,
+          "sufixoLaudo": " cm",
+          "visivelSe": {
+            "nao": {
+              "campo": "extensao",
+              "igual": "sem_residual"
+            }
+          },
+          "ajuda": "O tamanho não altera o pT no esôfago. Após neoadjuvância, medir o leito tumoral e confirmar o tumor viável na microscopia."
+        },
+        {
+          "id": "tam2",
+          "rotulo": "2ª dimensão (cm)",
+          "tipo": "numero",
+          "anexaEm": "tam1",
+          "formato": " x {valor}",
+          "visivelSe": {
+            "nao": {
+              "campo": "extensao",
+              "igual": "sem_residual"
+            }
+          }
+        },
+        {
+          "id": "tam3",
+          "rotulo": "3ª dimensão (cm)",
+          "tipo": "numero",
+          "anexaEm": "tam1",
+          "formato": " x {valor}",
+          "visivelSe": {
+            "nao": {
+              "campo": "extensao",
+              "igual": "sem_residual"
+            }
+          }
+        },
+        {
+          "id": "tamanho_obs",
+          "rotulo": "Observação sobre a medida",
+          "tipo": "texto",
+          "anexaEm": "tam1",
+          "formato": " ({valor})",
+          "visivelSe": {
+            "nao": {
+              "campo": "extensao",
+              "igual": "sem_residual"
+            }
+          },
+          "ajuda": "Opcional. Exemplo: leito tumoral pós-neoadjuvância."
+        },
+        {
+          "id": "tipo",
+          "rotulo": "Tipo histológico",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteOutro": true,
+          "ajuda": "Classificação da OMS, 5ª edição (2019). Tumores neuroendócrinos bem diferenciados têm protocolo próprio.",
+          "opcoes": [
+            {
+              "valor": "adeno",
+              "rotulo": "adenocarcinoma"
+            },
+            {
+              "valor": "cec",
+              "rotulo": "carcinoma de células escamosas",
+              "texto": "carcinoma de células escamosas (carcinoma epidermoide)"
+            },
+            {
+              "valor": "cec_basaloide",
+              "rotulo": "carcinoma de células escamosas basaloide"
+            },
+            {
+              "valor": "cec_fusiforme",
+              "rotulo": "carcinoma de células escamosas fusocelular (sarcomatoide)"
+            },
+            {
+              "valor": "cec_verrucoso",
+              "rotulo": "carcinoma verrucoso"
+            },
+            {
+              "valor": "adenoescamoso",
+              "rotulo": "carcinoma adenoescamoso"
+            },
+            {
+              "valor": "mucoepidermoide",
+              "rotulo": "carcinoma mucoepidermoide"
+            },
+            {
+              "valor": "adenoide_cistico",
+              "rotulo": "carcinoma adenoide cístico"
+            },
+            {
+              "valor": "indiferenciado",
+              "rotulo": "carcinoma indiferenciado"
+            },
+            {
+              "valor": "nec",
+              "rotulo": "carcinoma neuroendócrino"
+            },
+            {
+              "valor": "minen",
+              "rotulo": "neoplasia mista neuroendócrina e não neuroendócrina (MiNEN)"
+            },
+            {
+              "valor": "displasia_ag",
+              "rotulo": "displasia de alto grau, sem invasão",
+              "texto": "displasia (neoplasia intraepitelial) de alto grau, sem carcinoma invasivo"
+            }
+          ]
+        },
+        {
+          "id": "tipo_compl",
+          "rotulo": "Complemento do tipo histológico",
+          "tipo": "texto",
+          "anexaEm": "tipo",
+          "formato": ", {valor}",
+          "ajuda": "Opcional. Exemplo: associado a esôfago de Barrett; carcinoma neuroendócrino de grandes células."
+        },
+        {
+          "id": "grau",
+          "rotulo": "Grau histológico",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "tipo",
+            "em": ["adeno", "cec", "cec_basaloide", "cec_fusiforme", "adenoescamoso"]
+          },
+          "ajuda": "No adenocarcinoma, pela formação de glândulas; no carcinoma de células escamosas, pela queratinização e pela atipia. Na dúvida entre dois graus, vale o maior. Pós-neoadjuvância, o grau pode não ser avaliável.",
+          "opcoes": [
+            {
+              "valor": "g1",
+              "rotulo": "bem diferenciado (G1)"
+            },
+            {
+              "valor": "g2",
+              "rotulo": "moderadamente diferenciado (G2)"
+            },
+            {
+              "valor": "g3",
+              "rotulo": "pouco diferenciado (G3)"
+            },
+            {
+              "valor": "gx",
+              "rotulo": "não avaliável"
+            }
+          ]
+        },
+        {
+          "id": "extensao",
+          "rotulo": "Extensão do tumor",
+          "tipo": "unica",
+          "nucleo": true,
+          "ajuda": "Camada mais profunda atingida. Define o pT.",
+          "opcoes": [
+            {
+              "valor": "hgd",
+              "rotulo": "displasia de alto grau, sem invasão",
+              "texto": "displasia de alto grau, sem invasão da lâmina própria"
+            },
+            {
+              "valor": "lp",
+              "rotulo": "lâmina própria",
+              "texto": "invade a lâmina própria"
+            },
+            {
+              "valor": "mm",
+              "rotulo": "muscular da mucosa",
+              "texto": "invade a muscular da mucosa"
+            },
+            {
+              "valor": "sm",
+              "rotulo": "submucosa",
+              "texto": "invade a submucosa"
+            },
+            {
+              "valor": "mp",
+              "rotulo": "muscular própria",
+              "texto": "invade a muscular própria"
+            },
+            {
+              "valor": "adventicia",
+              "rotulo": "adventícia",
+              "texto": "invade a adventícia"
+            },
+            {
+              "valor": "adjacentes",
+              "rotulo": "estruturas adjacentes",
+              "texto": "invade estruturas adjacentes"
+            },
+            {
+              "valor": "sem_residual",
+              "rotulo": "sem carcinoma residual",
+              "texto": "sem carcinoma residual"
+            }
+          ]
+        },
+        {
+          "id": "sm_prof",
+          "rotulo": "Profundidade de invasão da submucosa",
+          "tipo": "numero",
+          "unidade": "µm",
+          "visivelSe": {
+            "campo": "extensao",
+            "igual": "sm"
+          },
+          "anexaEm": "extensao",
+          "formato": " ({valor} µm abaixo da muscular da mucosa)",
+          "ajuda": "Opcional. Útil em ressecção endoscópica."
+        },
+        {
+          "id": "estruturas",
+          "rotulo": "Estruturas adjacentes invadidas",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "separador": "lista",
+          "visivelSe": {
+            "campo": "extensao",
+            "igual": "adjacentes"
+          },
+          "anexaEm": "extensao",
+          "formato": " ({valor})",
+          "ajuda": "Pleura, pericárdio, veia ázigos, diafragma e peritônio: pT4a. Aorta, corpo vertebral e via aérea: pT4b.",
+          "opcoes": [
+            {
+              "valor": "pleura",
+              "rotulo": "pleura"
+            },
+            {
+              "valor": "pericardio",
+              "rotulo": "pericárdio"
+            },
+            {
+              "valor": "azigos",
+              "rotulo": "veia ázigos"
+            },
+            {
+              "valor": "diafragma",
+              "rotulo": "diafragma"
+            },
+            {
+              "valor": "peritonio",
+              "rotulo": "peritônio"
+            },
+            {
+              "valor": "aorta",
+              "rotulo": "aorta"
+            },
+            {
+              "valor": "vertebra",
+              "rotulo": "corpo vertebral"
+            },
+            {
+              "valor": "via_aerea",
+              "rotulo": "traqueia ou brônquio",
+              "texto": "traqueia ou brônquio"
+            }
+          ]
+        },
+        {
+          "id": "neoadjuvante",
+          "rotulo": "Tratamento neoadjuvante",
+          "tipo": "unica",
+          "nucleo": true,
+          "opcoes": [
+            {
+              "valor": "nao_realizado",
+              "rotulo": "não realizado"
+            },
+            {
+              "valor": "nao_informado",
+              "rotulo": "não informado"
+            },
+            {
+              "valor": "realizado",
+              "rotulo": "realizado"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "rotulo": "Resposta ao tratamento",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "neoadjuvante",
+            "igual": "realizado"
+          },
+          "anexaEm": "neoadjuvante",
+          "formato": ", {valor}",
+          "ajuda": "Escala CAP (Ryan modificada), avaliada no tumor primário. Lagos de muco acelulares não contam como tumor residual.",
+          "opcoes": [
+            {
+              "valor": "0",
+              "rotulo": "0: sem células tumorais viáveis",
+              "texto": "escore de regressão tumoral 0 (resposta completa)"
+            },
+            {
+              "valor": "1",
+              "rotulo": "1: células isoladas ou pequenos grupos",
+              "texto": "escore de regressão tumoral 1 (resposta quase completa)"
+            },
+            {
+              "valor": "2",
+              "rotulo": "2: tumor residual com regressão evidente",
+              "texto": "escore de regressão tumoral 2 (resposta parcial)"
+            },
+            {
+              "valor": "3",
+              "rotulo": "3: tumor residual extenso",
+              "texto": "escore de regressão tumoral 3 (resposta pobre ou ausente)"
+            }
+          ]
+        },
+        {
+          "id": "margens",
+          "rotulo": "Margens cirúrgicas",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteNaoAvaliavel": true,
+          "opcoes": [
+            {
+              "valor": "livres",
+              "rotulo": "livres"
+            },
+            {
+              "valor": "comprometidas",
+              "rotulo": "comprometidas"
+            }
+          ]
+        },
+        {
+          "id": "margem_dist",
+          "rotulo": "Distância da margem mais próxima",
+          "tipo": "numero",
+          "unidade": "mm",
+          "visivelSe": {
+            "campo": "margens",
+            "igual": "livres"
+          },
+          "anexaEm": "margens",
+          "formato": ", carcinoma a {valor} mm",
+          "ajuda": "Recomendado, sobretudo para a margem circunferencial."
+        },
+        {
+          "id": "margem_proxima",
+          "rotulo": "Margem mais próxima",
+          "tipo": "unica",
+          "permiteOutro": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "margens",
+                "igual": "livres"
+              },
+              {
+                "campo": "margem_dist",
+                "preenchido": true
+              }
+            ]
+          },
+          "anexaEm": "margens",
+          "formato": " da margem {valor}",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "proximal",
+              "rotulo": "proximal"
+            },
+            {
+              "valor": "distal",
+              "rotulo": "distal"
+            },
+            {
+              "valor": "circunferencial",
+              "rotulo": "circunferencial (radial)",
+              "texto": "circunferencial"
+            },
+            {
+              "valor": "lateral",
+              "rotulo": "lateral (mucosa)",
+              "texto": "lateral"
+            },
+            {
+              "valor": "profunda",
+              "rotulo": "profunda"
+            }
+          ]
+        },
+        {
+          "id": "margens_quais",
+          "rotulo": "Margens comprometidas",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "separador": "lista",
+          "visivelSe": {
+            "campo": "margens",
+            "igual": "comprometidas"
+          },
+          "anexaEm": "margens",
+          "formato": " ({valor})",
+          "ajuda": "Lateral e profunda se aplicam à ressecção endoscópica.",
+          "opcoes": [
+            {
+              "valor": "proximal",
+              "rotulo": "proximal",
+              "texto": "margem proximal"
+            },
+            {
+              "valor": "distal",
+              "rotulo": "distal",
+              "texto": "margem distal"
+            },
+            {
+              "valor": "circunferencial",
+              "rotulo": "circunferencial (radial)",
+              "texto": "margem circunferencial"
+            },
+            {
+              "valor": "lateral",
+              "rotulo": "lateral (mucosa)",
+              "texto": "margem lateral"
+            },
+            {
+              "valor": "profunda",
+              "rotulo": "profunda",
+              "texto": "margem profunda"
+            }
+          ]
+        },
+        {
+          "id": "margem_displasia",
+          "rotulo": "Displasia ou Barrett nas margens",
+          "tipo": "unica",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "ausente",
+              "rotulo": "ausente"
+            },
+            {
+              "valor": "barrett",
+              "rotulo": "esôfago de Barrett sem displasia na margem",
+              "texto": "esôfago de Barrett sem displasia na margem"
+            },
+            {
+              "valor": "dbg",
+              "rotulo": "displasia de baixo grau na margem",
+              "texto": "displasia de baixo grau na margem"
+            },
+            {
+              "valor": "dag",
+              "rotulo": "displasia de alto grau na margem",
+              "texto": "displasia de alto grau na margem"
+            }
+          ]
+        },
+        {
+          "id": "ilv",
+          "rotulo": "Invasão linfovascular",
+          "tipo": "unica",
+          "nucleo": true,
+          "opcoes": [
+            {
+              "valor": "nao_detectada",
+              "rotulo": "não detectada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "perineural",
+          "rotulo": "Invasão perineural",
+          "tipo": "unica",
+          "nucleo": true,
+          "opcoes": [
+            {
+              "valor": "nao_detectada",
+              "rotulo": "não detectada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "linfonodos",
+          "rotulo": "Linfonodos regionais",
+          "tipo": "unica",
+          "nucleo": true,
+          "ajuda": "São regionais os linfonodos periesofágicos, do cervical ao celíaco. Recomenda-se examinar pelo menos 15 linfonodos na esofagectomia.",
+          "opcoes": [
+            {
+              "valor": "negativos",
+              "rotulo": "livres de neoplasia"
+            },
+            {
+              "valor": "positivos",
+              "rotulo": "comprometidos por carcinoma metastático"
+            },
+            {
+              "valor": "nao_enviados",
+              "rotulo": "não enviados ou não identificados"
+            }
+          ]
+        },
+        {
+          "id": "ln_total_neg",
+          "rotulo": "Número de linfonodos examinados",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "negativos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": " (0/{valor})"
+        },
+        {
+          "id": "ln_positivos",
+          "rotulo": "Número de linfonodos comprometidos",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": " ({valor}",
+          "ajuda": "Define pN1 (1 ou 2), pN2 (3 a 6) ou pN3 (7 ou mais)."
+        },
+        {
+          "id": "ln_total",
+          "rotulo": "Número de linfonodos examinados",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": "/{valor})"
+        },
+        {
+          "id": "ln_maior",
+          "rotulo": "Maior foco metastático",
+          "tipo": "numero",
+          "unidade": "cm",
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": "; maior foco metastático de {valor} cm",
+          "ajuda": "Opcional."
+        },
+        {
+          "id": "ene",
+          "rotulo": "Extensão extranodal",
+          "tipo": "unica",
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": "; extensão extranodal {valor}",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "ausente",
+              "rotulo": "ausente"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "ln_ver_abaixo",
+          "rotulo": "Acrescentar \"ver abaixo\"",
+          "tipo": "unica",
+          "anexaEm": "linfonodos",
+          "formato": " ({valor})",
+          "ajuda": "Opcional. Para quando os linfonodos são descritos por cadeia depois do sinóptico.",
+          "opcoes": [
+            {
+              "valor": "sim",
+              "rotulo": "sim",
+              "texto": "ver abaixo"
+            }
+          ]
+        },
+        {
+          "id": "metastases",
+          "rotulo": "Metástase à distância",
+          "tipo": "unica",
+          "nucleo": true,
+          "ajuda": "Define o pM. Linfonodo supraclavicular, cervical lateral ou de outra cadeia não regional também é pM1.",
+          "opcoes": [
+            {
+              "valor": "na",
+              "rotulo": "não se aplica"
+            },
+            {
+              "valor": "nao_informada",
+              "rotulo": "não informada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente, confirmada histológica ou citologicamente",
+              "texto": "presente"
+            }
+          ]
+        },
+        {
+          "id": "met_sitios",
+          "rotulo": "Sítios de metástase",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "visivelSe": {
+            "campo": "metastases",
+            "igual": "presente"
+          },
+          "anexaEm": "metastases",
+          "formato": " ({valor})",
+          "opcoes": [
+            {
+              "valor": "figado",
+              "rotulo": "fígado"
+            },
+            {
+              "valor": "pulmao",
+              "rotulo": "pulmão"
+            },
+            {
+              "valor": "pleura",
+              "rotulo": "pleura"
+            },
+            {
+              "valor": "peritonio",
+              "rotulo": "peritônio"
+            },
+            {
+              "valor": "osso",
+              "rotulo": "osso"
+            },
+            {
+              "valor": "linfonodo_nao_regional",
+              "rotulo": "linfonodo não regional"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Achados adicionais",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "barrett",
+          "rotulo": "Esôfago de Barrett",
+          "tipo": "unica",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "ausente",
+              "rotulo": "não identificado"
+            },
+            {
+              "valor": "sem_displasia",
+              "rotulo": "sem displasia",
+              "texto": "presente, sem displasia"
+            },
+            {
+              "valor": "dbg",
+              "rotulo": "com displasia de baixo grau",
+              "texto": "presente, com displasia de baixo grau"
+            },
+            {
+              "valor": "dag",
+              "rotulo": "com displasia de alto grau",
+              "texto": "presente, com displasia de alto grau"
+            }
+          ]
+        },
+        {
+          "id": "displasia_escamosa",
+          "rotulo": "Displasia escamosa adjacente",
+          "tipo": "unica",
+          "visivelSe": {
+            "campo": "tipo",
+            "em": ["cec", "cec_basaloide", "cec_fusiforme", "cec_verrucoso"]
+          },
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "ausente",
+              "rotulo": "não identificada"
+            },
+            {
+              "valor": "bg",
+              "rotulo": "baixo grau",
+              "texto": "de baixo grau"
+            },
+            {
+              "valor": "ag",
+              "rotulo": "alto grau",
+              "texto": "de alto grau"
+            }
+          ]
+        },
+        {
+          "id": "outros",
+          "rotulo": "Outros achados (texto livre)",
+          "rotuloLaudo": "Outros achados",
+          "tipo": "texto",
+          "ajuda": "Opcional. Exemplo: esofagite de refluxo; gastrite crônica no estômago proximal."
+        }
+      ]
+    },
+    {
+      "titulo": "Estadiamento patológico",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "pT",
+          "rotulo": "Tumor primário (pT)",
+          "rotuloLaudo": "Estadiamento patológico (pTNM, AJCC 8ª edição)",
+          "tipo": "calculado",
+          "nucleo": true,
+          "prefixo": {
+            "padrao": "p",
+            "regras": [
+              {
+                "se": {
+                  "campo": "neoadjuvante",
+                  "igual": "realizado"
+                },
+                "valor": "yp"
+              }
+            ]
+          },
+          "semSugestao": "Informe a extensão do tumor para o cálculo.",
+          "ajuda": "Tis: displasia de alto grau. T1a: lâmina própria ou muscular da mucosa. T1b: submucosa. T2: muscular própria. T3: adventícia. T4a: pleura, pericárdio, ázigos, diafragma ou peritônio. T4b: aorta, corpo vertebral ou via aérea.",
+          "opcoes": [
+            {
+              "valor": "TX",
+              "rotulo": "TX"
+            },
+            {
+              "valor": "T0",
+              "rotulo": "T0"
+            },
+            {
+              "valor": "Tis",
+              "rotulo": "Tis"
+            },
+            {
+              "valor": "T1a",
+              "rotulo": "T1a"
+            },
+            {
+              "valor": "T1b",
+              "rotulo": "T1b"
+            },
+            {
+              "valor": "T2",
+              "rotulo": "T2"
+            },
+            {
+              "valor": "T3",
+              "rotulo": "T3"
+            },
+            {
+              "valor": "T4a",
+              "rotulo": "T4a"
+            },
+            {
+              "valor": "T4b",
+              "rotulo": "T4b"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "campo": "extensao",
+                "igual": "sem_residual"
+              },
+              "resultado": "T0",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "campo": "extensao",
+                "igual": "hgd"
+              },
+              "resultado": "Tis",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "campo": "extensao",
+                "em": ["lp", "mm"]
+              },
+              "resultado": "T1a"
+            },
+            {
+              "se": {
+                "campo": "extensao",
+                "igual": "sm"
+              },
+              "resultado": "T1b"
+            },
+            {
+              "se": {
+                "campo": "extensao",
+                "igual": "mp"
+              },
+              "resultado": "T2"
+            },
+            {
+              "se": {
+                "campo": "extensao",
+                "igual": "adventicia"
+              },
+              "resultado": "T3"
+            },
+            {
+              "se": {
+                "campo": "extensao",
+                "igual": "adjacentes"
+              },
+              "resultado": "T4a"
+            },
+            {
+              "se": {
+                "campo": "estruturas",
+                "contem": ["aorta", "vertebra", "via_aerea"]
+              },
+              "resultado": "T4b"
+            }
+          ]
+        },
+        {
+          "id": "pN",
+          "rotulo": "Linfonodos regionais (pN)",
+          "tipo": "calculado",
+          "nucleo": true,
+          "prefixo": {
+            "padrao": "p",
+            "regras": [
+              {
+                "se": {
+                  "campo": "neoadjuvante",
+                  "igual": "realizado"
+                },
+                "valor": "yp"
+              }
+            ]
+          },
+          "anexaEm": "pT",
+          "formato": ", {valor}",
+          "semSugestao": "Informe os linfonodos regionais para o cálculo.",
+          "ajuda": "N0: sem metástase. N1: 1 ou 2 linfonodos. N2: 3 a 6. N3: 7 ou mais.",
+          "opcoes": [
+            {
+              "valor": "NX",
+              "rotulo": "NX"
+            },
+            {
+              "valor": "N0",
+              "rotulo": "N0"
+            },
+            {
+              "valor": "N1",
+              "rotulo": "N1"
+            },
+            {
+              "valor": "N2",
+              "rotulo": "N2"
+            },
+            {
+              "valor": "N3",
+              "rotulo": "N3"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "campo": "linfonodos",
+                "igual": "nao_enviados"
+              },
+              "resultado": "NX",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "campo": "linfonodos",
+                "igual": "negativos"
+              },
+              "resultado": "N0",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "positivos"
+                  },
+                  {
+                    "campo": "ln_positivos",
+                    "maiorOuIgual": 1,
+                    "menorOuIgual": 2
+                  }
+                ]
+              },
+              "resultado": "N1"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "positivos"
+                  },
+                  {
+                    "campo": "ln_positivos",
+                    "maiorOuIgual": 3,
+                    "menorOuIgual": 6
+                  }
+                ]
+              },
+              "resultado": "N2"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "positivos"
+                  },
+                  {
+                    "campo": "ln_positivos",
+                    "maiorOuIgual": 7
+                  }
+                ]
+              },
+              "resultado": "N3"
+            }
+          ]
+        },
+        {
+          "id": "pM",
+          "rotulo": "Metástase à distância (pM)",
+          "tipo": "calculado",
+          "prefixo": {
+            "padrao": "p"
+          },
+          "anexaEm": "pT",
+          "formato": ", {valor}",
+          "ajuda": "Calculado a partir das metástases à distância.",
+          "semSugestao": "Sem metástase confirmada. O pM não entra no laudo.",
+          "opcoes": [
+            {
+              "valor": "M1",
+              "rotulo": "M1"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "campo": "metastases",
+                "igual": "presente"
+              },
+              "resultado": "M1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Nota",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "nota",
+          "rotulo": "Nota",
+          "tipo": "multipla",
+          "permiteOutro": true,
+          "separador": " ",
+          "ajuda": "Opcional. Cada item marcado entra como uma frase da nota.",
+          "opcoes": [
+            {
+              "valor": "her2",
+              "rotulo": "HER2 e Claudina 18.2",
+              "texto": "Sugerimos avaliação imunoistoquímica de HER2 e Claudina 18.2 (adenocarcinoma)."
+            },
+            {
+              "valor": "pdl1",
+              "rotulo": "PD-L1 (CPS)",
+              "texto": "Sugerimos avaliação de PD-L1 (CPS) por imunoistoquímica."
+            },
+            {
+              "valor": "mmr",
+              "rotulo": "MMR",
+              "texto": "Sugerimos estudo imunoistoquímico das proteínas de reparo de DNA (MLH1, MSH2, MSH6 e PMS2)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
