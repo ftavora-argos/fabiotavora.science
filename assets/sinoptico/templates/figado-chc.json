@@ -1,0 +1,1044 @@
+{
+  "meta": {
+    "id": "figado-chc",
+    "titulo": "Carcinoma hepatocelular, ressecção e explante",
+    "orgao": "Fígado",
+    "procedimento": "Hepatectomia parcial ou total",
+    "fonte": "Modelo Argos Laboratório",
+    "versao": "0.1.0",
+    "revisao": "2026-12-29",
+    "estadiamento": "pTNM, AJCC 8ª edição"
+  },
+  "variaveis": [
+    {
+      "id": "tam",
+      "maiorDe": ["tam1", "tam2", "tam3"]
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "Peça e tumor",
+      "cabecalhoLaudo": "Relatório sinóptico (CAP/NCCN):",
+      "cabecalhoDestaque": true,
+      "campos": [
+        {
+          "id": "procedimento",
+          "rotulo": "Procedimento",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteOutro": true,
+          "opcoes": [
+            {
+              "valor": "cunha",
+              "rotulo": "ressecção hepática em cunha (não anatômica)",
+              "texto": "hepatectomia parcial em cunha (não anatômica)"
+            },
+            {
+              "valor": "segmentectomia",
+              "rotulo": "segmentectomia ou bissegmentectomia",
+              "texto": "segmentectomia"
+            },
+            {
+              "valor": "hep_direita",
+              "rotulo": "hepatectomia direita"
+            },
+            {
+              "valor": "hep_esquerda",
+              "rotulo": "hepatectomia esquerda"
+            },
+            {
+              "valor": "trisseg_d",
+              "rotulo": "hepatectomia direita estendida (trissegmentectomia)",
+              "texto": "hepatectomia direita estendida"
+            },
+            {
+              "valor": "trisseg_e",
+              "rotulo": "hepatectomia esquerda estendida",
+              "texto": "hepatectomia esquerda estendida"
+            },
+            {
+              "valor": "explante",
+              "rotulo": "hepatectomia total (explante de transplante)",
+              "texto": "hepatectomia total (explante de transplante hepático)"
+            }
+          ]
+        },
+        {
+          "id": "segmentos_proc",
+          "rotulo": "Segmentos ressecados",
+          "tipo": "texto",
+          "anexaEm": "procedimento",
+          "formato": " (segmentos {valor})",
+          "visivelSe": {
+            "campo": "procedimento",
+            "em": ["segmentectomia", "cunha"]
+          },
+          "ajuda": "Opcional. Exemplo: VI e VII."
+        },
+        {
+          "id": "pecas_adicionais",
+          "rotulo": "Estruturas enviadas em conjunto",
+          "tipo": "multipla",
+          "anexaEm": "procedimento",
+          "formato": ", com {valor}",
+          "separador": "lista",
+          "permiteOutro": true,
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "vesicula",
+              "rotulo": "vesícula biliar",
+              "texto": "colecistectomia"
+            },
+            {
+              "valor": "linfadenectomia",
+              "rotulo": "linfonodos do hilo hepático",
+              "texto": "linfadenectomia hilar"
+            },
+            {
+              "valor": "diafragma",
+              "rotulo": "segmento do diafragma",
+              "texto": "ressecção de segmento do diafragma"
+            }
+          ]
+        },
+        {
+          "id": "peso",
+          "rotulo": "Peso da peça",
+          "tipo": "numero",
+          "unidade": "g",
+          "ajuda": "Opcional. Útil no explante."
+        },
+        {
+          "id": "localizacao",
+          "rotulo": "Localização do tumor",
+          "tipo": "multipla",
+          "nucleo": true,
+          "separador": "lista",
+          "opcoes": [
+            {
+              "valor": "lobo_d",
+              "rotulo": "lobo direito"
+            },
+            {
+              "valor": "lobo_e",
+              "rotulo": "lobo esquerdo"
+            },
+            {
+              "valor": "caudado",
+              "rotulo": "lobo caudado"
+            }
+          ]
+        },
+        {
+          "id": "segmentos_tumor",
+          "rotulo": "Segmentos com tumor",
+          "tipo": "texto",
+          "anexaEm": "localizacao",
+          "formato": " (segmentos {valor})",
+          "ajuda": "Opcional. Exemplo: V e VIII."
+        },
+        {
+          "id": "focalidade",
+          "rotulo": "Focalidade do tumor",
+          "tipo": "unica",
+          "nucleo": true,
+          "ajuda": "Define o pT junto com o tamanho e a invasão vascular. Nódulos satélites são registrados à parte (ver abaixo).",
+          "opcoes": [
+            {
+              "valor": "solitario",
+              "rotulo": "tumor solitário"
+            },
+            {
+              "valor": "multiplo",
+              "rotulo": "tumores múltiplos"
+            }
+          ]
+        },
+        {
+          "id": "focos",
+          "rotulo": "Número de tumores",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "focalidade",
+            "igual": "multiplo"
+          },
+          "anexaEm": "focalidade",
+          "formato": " ({valor} nódulos)"
+        },
+        {
+          "id": "tam1",
+          "rotulo": "Tamanho do tumor: 1ª dimensão (cm)",
+          "rotuloLaudo": "Tamanho do tumor",
+          "tipo": "numero",
+          "nucleo": true,
+          "sufixoLaudo": " cm",
+          "ajuda": "Em tumores múltiplos, medidas do maior. A maior das três dimensões define o pT (cortes de 2 e 5 cm)."
+        },
+        {
+          "id": "tam2",
+          "rotulo": "2ª dimensão (cm)",
+          "tipo": "numero",
+          "anexaEm": "tam1",
+          "formato": " x {valor}"
+        },
+        {
+          "id": "tam3",
+          "rotulo": "3ª dimensão (cm)",
+          "tipo": "numero",
+          "anexaEm": "tam1",
+          "formato": " x {valor}"
+        },
+        {
+          "id": "tamanho_obs",
+          "rotulo": "Observação sobre a medida",
+          "tipo": "texto",
+          "anexaEm": "tam1",
+          "formato": " ({valor})",
+          "ajuda": "Opcional. Exemplo: demais nódulos de 1,2 e 0,8 cm."
+        },
+        {
+          "id": "tipo",
+          "rotulo": "Tipo histológico",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteOutro": true,
+          "ajuda": "O carcinoma combinado hepatocelular-colangiocarcinoma é estadiado pelo capítulo do colangiocarcinoma intra-hepático e não usa este protocolo.",
+          "opcoes": [
+            {
+              "valor": "chc",
+              "rotulo": "carcinoma hepatocelular"
+            }
+          ]
+        },
+        {
+          "id": "subtipo",
+          "rotulo": "Subtipo histológico",
+          "tipo": "unica",
+          "visivelSe": {
+            "campo": "tipo",
+            "igual": "chc"
+          },
+          "anexaEm": "tipo",
+          "formato": " {valor}",
+          "permiteOutro": true,
+          "ajuda": "Opcional. Subtipos da OMS (5ª edição).",
+          "opcoes": [
+            {
+              "valor": "soe",
+              "rotulo": "sem outra especificação",
+              "texto": "SOE"
+            },
+            {
+              "valor": "esteato",
+              "rotulo": "esteato-hepatítico",
+              "texto": "subtipo esteato-hepatítico"
+            },
+            {
+              "valor": "claras",
+              "rotulo": "células claras",
+              "texto": "subtipo de células claras"
+            },
+            {
+              "valor": "macrotrabecular",
+              "rotulo": "macrotrabecular maciço",
+              "texto": "subtipo macrotrabecular maciço"
+            },
+            {
+              "valor": "cirrotico",
+              "rotulo": "escirroso",
+              "texto": "subtipo escirroso"
+            },
+            {
+              "valor": "fibrolamelar",
+              "rotulo": "fibrolamelar",
+              "texto": "subtipo fibrolamelar"
+            },
+            {
+              "valor": "cromofobo",
+              "rotulo": "cromófobo",
+              "texto": "subtipo cromófobo"
+            },
+            {
+              "valor": "linfocitos",
+              "rotulo": "rico em linfócitos",
+              "texto": "subtipo rico em linfócitos"
+            },
+            {
+              "valor": "neutrofilos",
+              "rotulo": "rico em neutrófilos",
+              "texto": "subtipo rico em neutrófilos"
+            }
+          ]
+        },
+        {
+          "id": "tipo_compl",
+          "rotulo": "Complemento do tipo histológico",
+          "tipo": "texto",
+          "anexaEm": "tipo",
+          "formato": ", {valor}",
+          "ajuda": "Opcional. Exemplo: com 60% de padrão macrotrabecular."
+        },
+        {
+          "id": "grau",
+          "rotulo": "Grau histológico",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteNaoAvaliavel": true,
+          "visivelSe": {
+            "nao": {
+              "campo": "subtipo",
+              "igual": "fibrolamelar"
+            }
+          },
+          "ajuda": "Sistema da OMS. Em tumor heterogêneo, informar o pior grau.",
+          "opcoes": [
+            {
+              "valor": "g1",
+              "rotulo": "bem diferenciado (G1)",
+              "texto": "bem diferenciado (G1)"
+            },
+            {
+              "valor": "g2",
+              "rotulo": "moderadamente diferenciado (G2)"
+            },
+            {
+              "valor": "g3",
+              "rotulo": "pouco diferenciado (G3)"
+            }
+          ]
+        },
+        {
+          "id": "satelites",
+          "rotulo": "Nódulos satélites",
+          "tipo": "unica",
+          "opcoes": [
+            {
+              "valor": "nao_detectados",
+              "rotulo": "não detectados"
+            },
+            {
+              "valor": "presentes",
+              "rotulo": "presentes"
+            }
+          ],
+          "ajuda": "Opcional. Não alteram o cálculo automático do pT (ver nota de revisão)."
+        },
+        {
+          "id": "invasao_vascular",
+          "rotulo": "Invasão vascular",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteNaoAvaliavel": true,
+          "ajuda": "Ramo principal: veias porta direita ou esquerda (não setoriais nem segmentares) e veias hepáticas direita, média ou esquerda. Invasão de ramo principal leva a T4.",
+          "opcoes": [
+            {
+              "valor": "nao_detectada",
+              "rotulo": "não detectada"
+            },
+            {
+              "valor": "micro",
+              "rotulo": "presente, microscópica"
+            },
+            {
+              "valor": "macro",
+              "rotulo": "presente, macroscópica (ramo não principal)",
+              "texto": "presente, macroscópica"
+            },
+            {
+              "valor": "ramo_principal",
+              "rotulo": "presente, em ramo principal da veia porta ou veia hepática"
+            }
+          ]
+        },
+        {
+          "id": "extensao",
+          "rotulo": "Extensão do tumor",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "separador": "lista",
+          "ajuda": "Invasão direta da vesícula biliar não altera o pT. Perfuração do peritônio visceral e invasão de outros órgãos adjacentes (inclui o diafragma) levam a T4.",
+          "opcoes": [
+            {
+              "valor": "limitada",
+              "rotulo": "limitado ao fígado",
+              "texto": "limitado ao parênquima hepático",
+              "exclusiva": true
+            },
+            {
+              "valor": "vesicula",
+              "rotulo": "invasão direta da vesícula biliar"
+            },
+            {
+              "valor": "peritonio",
+              "rotulo": "perfuração do peritônio visceral"
+            },
+            {
+              "valor": "diafragma",
+              "rotulo": "invasão do diafragma"
+            },
+            {
+              "valor": "orgaos",
+              "rotulo": "invasão direta de outros órgãos adjacentes"
+            }
+          ]
+        },
+        {
+          "id": "orgaos_quais",
+          "rotulo": "Órgãos adjacentes invadidos",
+          "tipo": "texto",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "extensao",
+            "contem": ["orgaos"]
+          },
+          "anexaEm": "extensao",
+          "formato": " ({valor})"
+        },
+        {
+          "id": "tratamento",
+          "rotulo": "Tratamento prévio",
+          "tipo": "unica",
+          "nucleo": true,
+          "ajuda": "Tratamento locorregional ou sistêmico antes da cirurgia acrescenta o prefixo y ao estadiamento.",
+          "opcoes": [
+            {
+              "valor": "nao_informado",
+              "rotulo": "não informado"
+            },
+            {
+              "valor": "nao_realizado",
+              "rotulo": "não realizado"
+            },
+            {
+              "valor": "realizado",
+              "rotulo": "realizado"
+            }
+          ]
+        },
+        {
+          "id": "tratamento_tipo",
+          "rotulo": "Tipo de tratamento",
+          "tipo": "multipla",
+          "visivelSe": {
+            "campo": "tratamento",
+            "igual": "realizado"
+          },
+          "anexaEm": "tratamento",
+          "formato": " ({valor})",
+          "separador": "lista",
+          "permiteOutro": true,
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "tace",
+              "rotulo": "quimioembolização (TACE)",
+              "texto": "quimioembolização"
+            },
+            {
+              "valor": "tare",
+              "rotulo": "radioembolização (TARE)",
+              "texto": "radioembolização"
+            },
+            {
+              "valor": "ablacao",
+              "rotulo": "ablação percutânea (radiofrequência ou micro-ondas)",
+              "texto": "ablação percutânea"
+            },
+            {
+              "valor": "alcool",
+              "rotulo": "alcoolização"
+            },
+            {
+              "valor": "sistemico",
+              "rotulo": "terapia sistêmica"
+            }
+          ]
+        },
+        {
+          "id": "necrose_trat",
+          "rotulo": "Necrose tumoral (efeito do tratamento)",
+          "rotuloLaudo": "Necrose tumoral",
+          "tipo": "numero",
+          "unidade": "%",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "tratamento",
+            "igual": "realizado"
+          },
+          "formato": "{valor} do tumor",
+          "ajuda": "Percentual estimado de necrose no conjunto dos nódulos tratados. 100% (sem tumor viável) leva a ypT0."
+        },
+        {
+          "id": "margens",
+          "rotulo": "Margens cirúrgicas",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteNaoAvaliavel": true,
+          "opcoes": [
+            {
+              "valor": "livres",
+              "rotulo": "livres"
+            },
+            {
+              "valor": "comprometidas",
+              "rotulo": "comprometidas"
+            }
+          ]
+        },
+        {
+          "id": "margem_dist",
+          "rotulo": "Distância da margem parenquimatosa",
+          "tipo": "numero",
+          "unidade": "cm",
+          "visivelSe": {
+            "campo": "margens",
+            "igual": "livres"
+          },
+          "anexaEm": "margens",
+          "formato": ", distando {valor} da margem parenquimatosa",
+          "ajuda": "Opcional."
+        },
+        {
+          "id": "margens_quais",
+          "rotulo": "Margens comprometidas",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "separador": "lista",
+          "visivelSe": {
+            "campo": "margens",
+            "igual": "comprometidas"
+          },
+          "anexaEm": "margens",
+          "formato": " ({valor})",
+          "opcoes": [
+            {
+              "valor": "parenquimatosa",
+              "rotulo": "margem parenquimatosa hepática"
+            },
+            {
+              "valor": "vascular",
+              "rotulo": "margem vascular (veia porta ou veia hepática)"
+            },
+            {
+              "valor": "ducto",
+              "rotulo": "margem do ducto biliar"
+            },
+            {
+              "valor": "diafragma",
+              "rotulo": "margem do diafragma"
+            }
+          ]
+        },
+        {
+          "id": "perineural",
+          "rotulo": "Invasão perineural",
+          "tipo": "unica",
+          "opcoes": [
+            {
+              "valor": "nao_detectada",
+              "rotulo": "não detectada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ],
+          "ajuda": "Opcional."
+        },
+        {
+          "id": "linfonodos",
+          "rotulo": "Linfonodos regionais",
+          "tipo": "unica",
+          "nucleo": true,
+          "ajuda": "Regionais: hilares, do ligamento hepatoduodenal (ducto colédoco, artéria hepática, veia porta), frênicos inferiores e cavais.",
+          "opcoes": [
+            {
+              "valor": "negativos",
+              "rotulo": "livres de neoplasia"
+            },
+            {
+              "valor": "positivos",
+              "rotulo": "comprometidos por carcinoma metastático"
+            },
+            {
+              "valor": "nao_enviados",
+              "rotulo": "não enviados ou não identificados"
+            }
+          ]
+        },
+        {
+          "id": "ln_total_neg",
+          "rotulo": "Número de linfonodos examinados",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "negativos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": " (0/{valor})"
+        },
+        {
+          "id": "ln_positivos",
+          "rotulo": "Número de linfonodos comprometidos",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": " ({valor}"
+        },
+        {
+          "id": "ln_total",
+          "rotulo": "Número de linfonodos examinados",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": "/{valor})"
+        },
+        {
+          "id": "metastases",
+          "rotulo": "Metástase à distância",
+          "tipo": "unica",
+          "nucleo": true,
+          "ajuda": "Define o pM.",
+          "opcoes": [
+            {
+              "valor": "na",
+              "rotulo": "não se aplica"
+            },
+            {
+              "valor": "nao_informada",
+              "rotulo": "não informada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente, confirmada histologicamente",
+              "texto": "presente"
+            }
+          ]
+        },
+        {
+          "id": "met_sitios",
+          "rotulo": "Sítios de metástase",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "visivelSe": {
+            "campo": "metastases",
+            "igual": "presente"
+          },
+          "anexaEm": "metastases",
+          "formato": " ({valor})",
+          "opcoes": [
+            {
+              "valor": "pulmao",
+              "rotulo": "pulmão"
+            },
+            {
+              "valor": "osso",
+              "rotulo": "osso"
+            },
+            {
+              "valor": "peritonio",
+              "rotulo": "peritônio"
+            },
+            {
+              "valor": "adrenal",
+              "rotulo": "adrenal"
+            },
+            {
+              "valor": "linfonodo_nao_regional",
+              "rotulo": "linfonodo não regional"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Achados adicionais",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "figado_nao_neoplasico",
+          "rotulo": "Achados adicionais (fígado não neoplásico)",
+          "tipo": "multipla",
+          "permiteOutro": true,
+          "separador": "lista",
+          "ajuda": "Opcional. Avaliar o parênquima distante do tumor.",
+          "opcoes": [
+            {
+              "valor": "sem_alteracoes",
+              "rotulo": "parênquima hepático sem alterações significativas",
+              "exclusiva": true
+            },
+            {
+              "valor": "esteato_hepatite",
+              "rotulo": "esteato-hepatite"
+            },
+            {
+              "valor": "hepatite_viral",
+              "rotulo": "hepatite crônica viral"
+            },
+            {
+              "valor": "hepatite_cronica",
+              "rotulo": "hepatite crônica, etiologia não determinada"
+            },
+            {
+              "valor": "siderose",
+              "rotulo": "siderose"
+            },
+            {
+              "valor": "nd_baixo",
+              "rotulo": "nódulo displásico de baixo grau"
+            },
+            {
+              "valor": "nd_alto",
+              "rotulo": "nódulo displásico de alto grau"
+            }
+          ]
+        },
+        {
+          "id": "fibrose",
+          "rotulo": "Fibrose (estádio METAVIR)",
+          "rotuloLaudo": "Fibrose",
+          "tipo": "unica",
+          "permiteNaoAvaliavel": true,
+          "ajuda": "Opcional. Avaliar longe do tumor.",
+          "opcoes": [
+            {
+              "valor": "F0",
+              "rotulo": "ausente (F0)"
+            },
+            {
+              "valor": "F1",
+              "rotulo": "F1, METAVIR"
+            },
+            {
+              "valor": "F2",
+              "rotulo": "F2, METAVIR"
+            },
+            {
+              "valor": "F3",
+              "rotulo": "F3, METAVIR"
+            },
+            {
+              "valor": "F4",
+              "rotulo": "F4 (cirrose), METAVIR"
+            }
+          ]
+        },
+        {
+          "id": "esteatose_pct",
+          "rotulo": "Esteatose (% dos hepatócitos)",
+          "rotuloLaudo": "Esteatose",
+          "tipo": "numero",
+          "unidade": "%",
+          "formato": "{valor} dos hepatócitos",
+          "ajuda": "Opcional."
+        }
+      ]
+    },
+    {
+      "titulo": "Estadiamento patológico",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "pT",
+          "rotulo": "Tumor primário (pT)",
+          "rotuloLaudo": "Estadiamento patológico (pTNM, AJCC 8ª edição)",
+          "tipo": "calculado",
+          "nucleo": true,
+          "prefixo": {
+            "padrao": "p",
+            "regras": [
+              {
+                "se": {
+                  "campo": "tratamento",
+                  "igual": "realizado"
+                },
+                "valor": "yp"
+              }
+            ]
+          },
+          "semSugestao": "Informe a focalidade, o tamanho e a invasão vascular para o cálculo.",
+          "ajuda": "T1a: solitário até 2 cm. T1b: solitário com mais de 2 cm, sem invasão vascular. T2: solitário com mais de 2 cm e invasão vascular, ou múltiplos, todos até 5 cm. T3: múltiplos, ao menos um com mais de 5 cm. T4: ramo principal da veia porta ou hepática, invasão direta de órgão adjacente (exceto vesícula) ou perfuração do peritônio visceral.",
+          "opcoes": [
+            {
+              "valor": "TX",
+              "rotulo": "TX"
+            },
+            {
+              "valor": "T0",
+              "rotulo": "T0"
+            },
+            {
+              "valor": "T1a",
+              "rotulo": "T1a"
+            },
+            {
+              "valor": "T1b",
+              "rotulo": "T1b"
+            },
+            {
+              "valor": "T2",
+              "rotulo": "T2"
+            },
+            {
+              "valor": "T3",
+              "rotulo": "T3"
+            },
+            {
+              "valor": "T4",
+              "rotulo": "T4"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "tratamento",
+                    "igual": "realizado"
+                  },
+                  {
+                    "campo": "necrose_trat",
+                    "maiorOuIgual": 100
+                  }
+                ]
+              },
+              "resultado": "T0",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "focalidade",
+                    "igual": "solitario"
+                  },
+                  {
+                    "campo": "tam",
+                    "menorOuIgual": 2
+                  }
+                ]
+              },
+              "resultado": "T1a"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "focalidade",
+                    "igual": "solitario"
+                  },
+                  {
+                    "campo": "tam",
+                    "maiorQue": 2
+                  },
+                  {
+                    "campo": "invasao_vascular",
+                    "igual": "nao_detectada"
+                  }
+                ]
+              },
+              "resultado": "T1b"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "focalidade",
+                    "igual": "solitario"
+                  },
+                  {
+                    "campo": "tam",
+                    "maiorQue": 2
+                  },
+                  {
+                    "campo": "invasao_vascular",
+                    "em": ["micro", "macro", "ramo_principal"]
+                  }
+                ]
+              },
+              "resultado": "T2"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "focalidade",
+                    "igual": "multiplo"
+                  },
+                  {
+                    "campo": "tam",
+                    "menorOuIgual": 5
+                  }
+                ]
+              },
+              "resultado": "T2"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "focalidade",
+                    "igual": "multiplo"
+                  },
+                  {
+                    "campo": "tam",
+                    "maiorQue": 5
+                  }
+                ]
+              },
+              "resultado": "T3"
+            },
+            {
+              "se": {
+                "campo": "invasao_vascular",
+                "igual": "ramo_principal"
+              },
+              "resultado": "T4"
+            },
+            {
+              "se": {
+                "campo": "extensao",
+                "contem": ["peritonio", "diafragma", "orgaos"]
+              },
+              "resultado": "T4"
+            }
+          ]
+        },
+        {
+          "id": "pN",
+          "rotulo": "Linfonodos regionais (pN)",
+          "tipo": "calculado",
+          "nucleo": true,
+          "prefixo": {
+            "padrao": "p",
+            "regras": [
+              {
+                "se": {
+                  "campo": "tratamento",
+                  "igual": "realizado"
+                },
+                "valor": "yp"
+              }
+            ]
+          },
+          "anexaEm": "pT",
+          "formato": ", {valor}",
+          "semSugestao": "Informe os linfonodos regionais para o cálculo.",
+          "ajuda": "N0: linfonodos examinados sem metástase. N1: metástase em linfonodo regional.",
+          "opcoes": [
+            {
+              "valor": "NX",
+              "rotulo": "NX"
+            },
+            {
+              "valor": "N0",
+              "rotulo": "N0"
+            },
+            {
+              "valor": "N1",
+              "rotulo": "N1"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "campo": "linfonodos",
+                "igual": "nao_enviados"
+              },
+              "resultado": "NX",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "campo": "linfonodos",
+                "igual": "negativos"
+              },
+              "resultado": "N0",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "campo": "linfonodos",
+                "igual": "positivos"
+              },
+              "resultado": "N1"
+            }
+          ]
+        },
+        {
+          "id": "pM",
+          "rotulo": "Metástase à distância (pM)",
+          "tipo": "calculado",
+          "prefixo": {
+            "padrao": "p"
+          },
+          "anexaEm": "pT",
+          "formato": ", {valor}",
+          "ajuda": "Calculado a partir das metástases à distância.",
+          "semSugestao": "Sem metástase confirmada. O pM não entra no laudo.",
+          "opcoes": [
+            {
+              "valor": "M1",
+              "rotulo": "M1"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "campo": "metastases",
+                "igual": "presente"
+              },
+              "resultado": "M1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Nota",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "nota",
+          "rotulo": "Nota",
+          "tipo": "multipla",
+          "permiteOutro": true,
+          "separador": " ",
+          "ajuda": "Opcional. Cada item marcado entra como uma frase da nota.",
+          "opcoes": [
+            {
+              "valor": "ihq",
+              "rotulo": "imuno-histoquímica realizada",
+              "texto": "A diferenciação hepatocelular foi confirmada por estudo imuno-histoquímico."
+            },
+            {
+              "valor": "satelites_t",
+              "rotulo": "nódulos satélites contados como tumores múltiplos",
+              "texto": "Os nódulos satélites foram considerados tumores múltiplos para o estadiamento."
+            },
+            {
+              "valor": "explante",
+              "rotulo": "explante: correlação com imagem pré-transplante",
+              "texto": "Sugerimos correlação do número e do tamanho dos nódulos com a imagem pré-transplante."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

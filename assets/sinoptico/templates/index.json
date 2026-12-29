@@ -103,6 +103,14 @@
       "procedimento": "Nefrectomia",
       "arquivo": "rim-nefrectomia.json",
       "icone": "rim"
+    },
+    {
+      "id": "figado-chc",
+      "titulo": "Carcinoma hepatocelular, ressecção e explante",
+      "orgao": "Fígado",
+      "procedimento": "Hepatectomia parcial ou total",
+      "arquivo": "figado-chc.json",
+      "icone": "figado"
     }
   ]
 }
