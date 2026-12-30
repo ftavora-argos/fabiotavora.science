@@ -1,0 +1,1814 @@
+{
+  "meta": {
+    "id": "pele-melanoma",
+    "titulo": "Melanoma cutâneo, excisão",
+    "orgao": "Pele",
+    "procedimento": "Excisão, ampliação e linfonodo sentinela",
+    "fonte": "Modelo Argos Laboratório",
+    "versao": "0.1.0",
+    "revisao": "2026-12-30",
+    "estadiamento": "pTNM, AJCC 8ª edição"
+  },
+  "secoes": [
+    {
+      "titulo": "Peça e tumor",
+      "cabecalhoLaudo": "Relatório sinóptico (CAP/NCCN):",
+      "cabecalhoDestaque": true,
+      "campos": [
+        {
+          "id": "procedimento",
+          "rotulo": "Procedimento",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteOutro": true,
+          "opcoes": [
+            {
+              "valor": "excisao",
+              "rotulo": "excisão (fuso)"
+            },
+            {
+              "valor": "ampliacao",
+              "rotulo": "ampliação de margens"
+            },
+            {
+              "valor": "excisao_sentinela",
+              "rotulo": "excisão com biópsia de linfonodo sentinela"
+            },
+            {
+              "valor": "ampliacao_sentinela",
+              "rotulo": "ampliação de margens com biópsia de linfonodo sentinela"
+            },
+            {
+              "valor": "incisional",
+              "rotulo": "biópsia incisional"
+            },
+            {
+              "valor": "punch",
+              "rotulo": "biópsia por punch"
+            },
+            {
+              "valor": "shaving",
+              "rotulo": "excisão tangencial (shaving)"
+            },
+            {
+              "valor": "amputacao",
+              "rotulo": "amputação (dedo ou segmento)"
+            }
+          ]
+        },
+        {
+          "id": "sitio",
+          "rotulo": "Sítio do tumor",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteOutro": true,
+          "ajuda": "Melanomas de mucosa e uveais têm estadiamento próprio e não entram neste protocolo.",
+          "opcoes": [
+            {
+              "valor": "couro_cabeludo",
+              "rotulo": "couro cabeludo"
+            },
+            {
+              "valor": "face",
+              "rotulo": "face"
+            },
+            {
+              "valor": "orelha",
+              "rotulo": "pavilhão auricular"
+            },
+            {
+              "valor": "pescoco",
+              "rotulo": "pescoço"
+            },
+            {
+              "valor": "torax",
+              "rotulo": "tórax anterior"
+            },
+            {
+              "valor": "abdome",
+              "rotulo": "abdome"
+            },
+            {
+              "valor": "dorso",
+              "rotulo": "dorso"
+            },
+            {
+              "valor": "membro_superior",
+              "rotulo": "membro superior"
+            },
+            {
+              "valor": "mao",
+              "rotulo": "mão"
+            },
+            {
+              "valor": "palmar",
+              "rotulo": "região palmar"
+            },
+            {
+              "valor": "membro_inferior",
+              "rotulo": "membro inferior"
+            },
+            {
+              "valor": "pe",
+              "rotulo": "pé"
+            },
+            {
+              "valor": "plantar",
+              "rotulo": "região plantar"
+            },
+            {
+              "valor": "subungueal",
+              "rotulo": "região subungueal"
+            }
+          ]
+        },
+        {
+          "id": "lateralidade",
+          "rotulo": "Lateralidade",
+          "tipo": "unica",
+          "anexaEm": "sitio",
+          "formato": ", {valor}",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "direita",
+              "rotulo": "direita"
+            },
+            {
+              "valor": "esquerda",
+              "rotulo": "esquerda"
+            },
+            {
+              "valor": "linha_media",
+              "rotulo": "linha média"
+            }
+          ]
+        },
+        {
+          "id": "tamanho_lesao",
+          "rotulo": "Maior dimensão da lesão (macroscopia)",
+          "tipo": "numero",
+          "unidade": "cm",
+          "rotuloLaudo": "Tamanho da lesão",
+          "ajuda": "Opcional. Não entra no estadiamento."
+        },
+        {
+          "id": "componente",
+          "rotulo": "Componente da neoplasia",
+          "tipo": "unica",
+          "nucleo": true,
+          "omitirNoLaudo": true,
+          "ajuda": "Não sai no laudo. Define se o melanoma é invasivo (pT pela espessura) ou só in situ (pTis).",
+          "opcoes": [
+            {
+              "valor": "invasivo",
+              "rotulo": "melanoma invasivo"
+            },
+            {
+              "valor": "in_situ",
+              "rotulo": "apenas melanoma in situ"
+            }
+          ]
+        },
+        {
+          "id": "tipo",
+          "rotulo": "Tipo histológico",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteOutro": true,
+          "ajuda": "Classificação da OMS, 5ª edição.",
+          "opcoes": [
+            {
+              "valor": "extensivo",
+              "rotulo": "extensivo superficial",
+              "texto": "melanoma extensivo superficial"
+            },
+            {
+              "valor": "lentigo",
+              "rotulo": "lentigo maligno / lentigo maligno melanoma",
+              "texto": "melanoma tipo lentigo maligno"
+            },
+            {
+              "valor": "nodular",
+              "rotulo": "nodular",
+              "texto": "melanoma nodular"
+            },
+            {
+              "valor": "acral",
+              "rotulo": "acral",
+              "texto": "melanoma acral"
+            },
+            {
+              "valor": "desmoplasico",
+              "rotulo": "desmoplásico",
+              "texto": "melanoma desmoplásico"
+            },
+            {
+              "valor": "nevo_congenito",
+              "rotulo": "originado em nevo congênito",
+              "texto": "melanoma originado em nevo congênito"
+            },
+            {
+              "valor": "nevo_azul",
+              "rotulo": "originado em nevo azul",
+              "texto": "melanoma originado em nevo azul"
+            },
+            {
+              "valor": "spitz",
+              "rotulo": "melanoma de Spitz",
+              "texto": "melanoma de Spitz"
+            },
+            {
+              "valor": "nevoide",
+              "rotulo": "nevoide",
+              "texto": "melanoma nevoide"
+            },
+            {
+              "valor": "soe",
+              "rotulo": "sem outra especificação",
+              "texto": "melanoma, sem outra especificação"
+            }
+          ]
+        },
+        {
+          "id": "desmo_tipo",
+          "rotulo": "Componente desmoplásico",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "tipo",
+            "igual": "desmoplasico"
+          },
+          "anexaEm": "tipo",
+          "formato": ", {valor}",
+          "ajuda": "Puro: componente desmoplásico em 90% ou mais do tumor invasivo.",
+          "opcoes": [
+            {
+              "valor": "puro",
+              "rotulo": "puro"
+            },
+            {
+              "valor": "misto",
+              "rotulo": "misto"
+            }
+          ]
+        },
+        {
+          "id": "insitu_sufixo",
+          "rotulo": "Indicar \"in situ\" no tipo",
+          "tipo": "calculado",
+          "oculto": true,
+          "anexaEm": "tipo",
+          "formato": " {valor}",
+          "opcoes": [
+            {
+              "valor": "in_situ",
+              "rotulo": "in situ"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "campo": "componente",
+                "igual": "in_situ"
+              },
+              "resultado": "in_situ"
+            }
+          ]
+        },
+        {
+          "id": "espessura_status",
+          "rotulo": "Espessura de Breslow",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "componente",
+            "igual": "invasivo"
+          },
+          "ajuda": "Da camada granulosa (ou da base da úlcera) até a célula tumoral invasiva mais profunda. Registre com uma casa decimal (0,75 vira 0,8).",
+          "opcoes": [
+            {
+              "valor": "medida",
+              "rotulo": "informar medida",
+              "semTexto": true
+            },
+            {
+              "valor": "nao_avaliavel",
+              "rotulo": "não avaliável"
+            }
+          ]
+        },
+        {
+          "id": "breslow",
+          "rotulo": "Espessura de Breslow (mm)",
+          "tipo": "numero",
+          "unidade": "mm",
+          "nucleo": true,
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "componente",
+                "igual": "invasivo"
+              },
+              {
+                "campo": "espessura_status",
+                "igual": "medida"
+              }
+            ]
+          },
+          "anexaEm": "espessura_status",
+          "formato": "{valor}",
+          "ajuda": "Define o pT junto com a ulceração."
+        },
+        {
+          "id": "breslow_qualif",
+          "rotulo": "Base do tumor seccionada",
+          "tipo": "unica",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "componente",
+                "igual": "invasivo"
+              },
+              {
+                "campo": "espessura_status",
+                "igual": "medida"
+              }
+            ]
+          },
+          "anexaEm": "espessura_status",
+          "formato": " ({valor})",
+          "ajuda": "Opcional. Quando o tumor chega à margem profunda, a espessura é a mínima.",
+          "opcoes": [
+            {
+              "valor": "minima",
+              "rotulo": "espessura mínima, tumor seccionado na base",
+              "texto": "espessura mínima, tumor seccionado na base da peça"
+            }
+          ]
+        },
+        {
+          "id": "ulceracao",
+          "rotulo": "Ulceração",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "componente",
+            "igual": "invasivo"
+          },
+          "ajuda": "Define a/b do pT.",
+          "opcoes": [
+            {
+              "valor": "nao_identificada",
+              "rotulo": "não identificada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "ulceracao_ext",
+          "rotulo": "Extensão da ulceração",
+          "tipo": "numero",
+          "unidade": "mm",
+          "visivelSe": {
+            "campo": "ulceracao",
+            "igual": "presente"
+          },
+          "anexaEm": "ulceracao",
+          "formato": ", com {valor} de extensão",
+          "ajuda": "Opcional."
+        },
+        {
+          "id": "clark",
+          "rotulo": "Nível de Clark",
+          "tipo": "unica",
+          "visivelSe": {
+            "campo": "componente",
+            "igual": "invasivo"
+          },
+          "ajuda": "Opcional. Não entra no estadiamento.",
+          "opcoes": [
+            {
+              "valor": "II",
+              "rotulo": "II (derme papilar)"
+            },
+            {
+              "valor": "III",
+              "rotulo": "III (preenche e expande a derme papilar)"
+            },
+            {
+              "valor": "IV",
+              "rotulo": "IV (derme reticular)"
+            },
+            {
+              "valor": "V",
+              "rotulo": "V (tecido subcutâneo)"
+            }
+          ]
+        },
+        {
+          "id": "mitoses_status",
+          "rotulo": "Índice mitótico",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "componente",
+            "igual": "invasivo"
+          },
+          "ajuda": "Contagem a partir do campo de maior atividade (hot spot), expressa por mm².",
+          "opcoes": [
+            {
+              "valor": "nenhuma",
+              "rotulo": "nenhuma mitose identificada",
+              "texto": "nenhuma mitose identificada"
+            },
+            {
+              "valor": "menos1",
+              "rotulo": "menos de 1/mm²"
+            },
+            {
+              "valor": "valor",
+              "rotulo": "informar valor",
+              "semTexto": true
+            }
+          ]
+        },
+        {
+          "id": "mitoses",
+          "rotulo": "Mitoses por mm²",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "mitoses_status",
+            "igual": "valor"
+          },
+          "anexaEm": "mitoses_status",
+          "formato": "{valor}/mm²"
+        },
+        {
+          "id": "microssatelites",
+          "rotulo": "Microssatelitose",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "componente",
+            "igual": "invasivo"
+          },
+          "ajuda": "Presença de microssatélite muda o pN (N1c, N2c ou N3c), mesmo com linfonodos livres.",
+          "opcoes": [
+            {
+              "valor": "nao_identificada",
+              "rotulo": "não identificada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "satelites_transito",
+          "rotulo": "Metástases satélites ou em trânsito (na peça ou informadas)",
+          "tipo": "multipla",
+          "rotuloLaudo": "Metástases satélites ou em trânsito",
+          "separador": "lista",
+          "ajuda": "Opcional. Qualquer uma delas tem o mesmo efeito da microssatelitose no pN.",
+          "opcoes": [
+            {
+              "valor": "nao",
+              "rotulo": "não identificadas",
+              "exclusiva": true
+            },
+            {
+              "valor": "satelites",
+              "rotulo": "metástase satélite"
+            },
+            {
+              "valor": "transito",
+              "rotulo": "metástase em trânsito"
+            }
+          ]
+        },
+        {
+          "id": "ilv",
+          "rotulo": "Invasão linfovascular",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "componente",
+            "igual": "invasivo"
+          },
+          "opcoes": [
+            {
+              "valor": "nao_identificada",
+              "rotulo": "não identificada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "neurotropismo",
+          "rotulo": "Neurotropismo (invasão perineural)",
+          "tipo": "unica",
+          "rotuloLaudo": "Neurotropismo",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "componente",
+            "igual": "invasivo"
+          },
+          "opcoes": [
+            {
+              "valor": "nao_identificado",
+              "rotulo": "não identificado"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "til",
+          "rotulo": "Linfócitos infiltrantes do tumor",
+          "tipo": "unica",
+          "visivelSe": {
+            "campo": "componente",
+            "igual": "invasivo"
+          },
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "ausentes",
+              "rotulo": "ausentes"
+            },
+            {
+              "valor": "nao_intensos",
+              "rotulo": "presentes, não intensos (non-brisk)"
+            },
+            {
+              "valor": "intensos",
+              "rotulo": "presentes, intensos (brisk)"
+            }
+          ]
+        },
+        {
+          "id": "regressao",
+          "rotulo": "Regressão",
+          "tipo": "unica",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "nao_identificada",
+              "rotulo": "não identificada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "fase",
+          "rotulo": "Fase de crescimento",
+          "tipo": "unica",
+          "visivelSe": {
+            "campo": "componente",
+            "igual": "invasivo"
+          },
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "radial",
+              "rotulo": "radial"
+            },
+            {
+              "valor": "vertical",
+              "rotulo": "vertical"
+            }
+          ]
+        },
+        {
+          "id": "margem_periferica",
+          "rotulo": "Margens periféricas",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteNaoAvaliavel": true,
+          "opcoes": [
+            {
+              "valor": "livres",
+              "rotulo": "livres de neoplasia"
+            },
+            {
+              "valor": "invasivo",
+              "rotulo": "comprometidas por melanoma invasivo"
+            },
+            {
+              "valor": "in_situ",
+              "rotulo": "comprometidas por melanoma in situ"
+            }
+          ]
+        },
+        {
+          "id": "dist_periferica",
+          "rotulo": "Distância do melanoma invasivo à margem periférica",
+          "tipo": "numero",
+          "unidade": "mm",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "componente",
+                "igual": "invasivo"
+              },
+              {
+                "campo": "margem_periferica",
+                "em": ["livres", "in_situ"]
+              }
+            ]
+          },
+          "anexaEm": "margem_periferica",
+          "formato": ", com melanoma invasivo a {valor} da margem mais próxima",
+          "ajuda": "Opcional."
+        },
+        {
+          "id": "dist_periferica_is",
+          "rotulo": "Distância do melanoma in situ à margem periférica",
+          "tipo": "numero",
+          "unidade": "mm",
+          "visivelSe": {
+            "campo": "margem_periferica",
+            "igual": "livres"
+          },
+          "anexaEm": "margem_periferica",
+          "formato": "; melanoma in situ a {valor} da margem mais próxima",
+          "ajuda": "Opcional."
+        },
+        {
+          "id": "margem_profunda",
+          "rotulo": "Margem profunda",
+          "tipo": "unica",
+          "nucleo": true,
+          "permiteNaoAvaliavel": true,
+          "opcoes": [
+            {
+              "valor": "livre",
+              "rotulo": "livre de neoplasia"
+            },
+            {
+              "valor": "comprometida",
+              "rotulo": "comprometida por melanoma"
+            }
+          ]
+        },
+        {
+          "id": "dist_profunda",
+          "rotulo": "Distância do melanoma invasivo à margem profunda",
+          "tipo": "numero",
+          "unidade": "mm",
+          "visivelSe": {
+            "todos": [
+              {
+                "campo": "componente",
+                "igual": "invasivo"
+              },
+              {
+                "campo": "margem_profunda",
+                "igual": "livre"
+              }
+            ]
+          },
+          "anexaEm": "margem_profunda",
+          "formato": ", com melanoma invasivo a {valor} da margem",
+          "ajuda": "Opcional."
+        },
+        {
+          "id": "ln_amostragem",
+          "rotulo": "Amostragem linfonodal",
+          "tipo": "unica",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "sentinela",
+              "rotulo": "biópsia de linfonodo sentinela"
+            },
+            {
+              "valor": "esvaziamento",
+              "rotulo": "linfadenectomia"
+            },
+            {
+              "valor": "ambos",
+              "rotulo": "linfonodo sentinela e linfadenectomia"
+            }
+          ]
+        },
+        {
+          "id": "linfonodos",
+          "rotulo": "Linfonodos regionais",
+          "tipo": "unica",
+          "nucleo": true,
+          "opcoes": [
+            {
+              "valor": "negativos",
+              "rotulo": "livres de neoplasia"
+            },
+            {
+              "valor": "positivos",
+              "rotulo": "comprometidos por melanoma metastático"
+            },
+            {
+              "valor": "nao_enviados",
+              "rotulo": "não enviados"
+            }
+          ]
+        },
+        {
+          "id": "ln_total_neg",
+          "rotulo": "Número de linfonodos examinados",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "negativos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": " (0/{valor})"
+        },
+        {
+          "id": "ln_positivos",
+          "rotulo": "Número de linfonodos comprometidos",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": " ({valor}",
+          "ajuda": "Define o pN: 1, 2 a 3, ou 4 ou mais."
+        },
+        {
+          "id": "ln_total",
+          "rotulo": "Número de linfonodos examinados",
+          "tipo": "numero",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": "/{valor})"
+        },
+        {
+          "id": "ln_deteccao",
+          "rotulo": "Detecção clínica dos linfonodos comprometidos",
+          "tipo": "unica",
+          "nucleo": true,
+          "omitirNoLaudo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "ajuda": "Não sai no laudo. Informação clínica que define a/b no pN: oculto é o linfonodo achado só pelo sentinela; clinicamente detectado é o palpável ou visto em imagem.",
+          "opcoes": [
+            {
+              "valor": "oculto",
+              "rotulo": "todos clinicamente ocultos (sentinela)"
+            },
+            {
+              "valor": "clinico",
+              "rotulo": "ao menos um clinicamente detectado"
+            }
+          ]
+        },
+        {
+          "id": "ln_maior",
+          "rotulo": "Maior depósito metastático",
+          "tipo": "numero",
+          "unidade": "mm",
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": "; maior depósito metastático de {valor}",
+          "ajuda": "Opcional, recomendado no linfonodo sentinela."
+        },
+        {
+          "id": "ene",
+          "rotulo": "Extensão extranodal",
+          "tipo": "unica",
+          "nucleo": true,
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": "; extensão extranodal {valor}",
+          "opcoes": [
+            {
+              "valor": "ausente",
+              "rotulo": "ausente"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente"
+            }
+          ]
+        },
+        {
+          "id": "coalescentes",
+          "rotulo": "Linfonodos coalescentes",
+          "tipo": "unica",
+          "visivelSe": {
+            "campo": "linfonodos",
+            "igual": "positivos"
+          },
+          "anexaEm": "linfonodos",
+          "formato": "; linfonodos coalescentes {valor}",
+          "ajuda": "Opcional. Coalescência (matted nodes) leva a N3b, ou N3c com microssatelitose.",
+          "opcoes": [
+            {
+              "valor": "ausentes",
+              "rotulo": "ausentes"
+            },
+            {
+              "valor": "presentes",
+              "rotulo": "presentes"
+            }
+          ]
+        },
+        {
+          "id": "ln_ver_abaixo",
+          "rotulo": "Acrescentar \"ver abaixo\"",
+          "tipo": "unica",
+          "anexaEm": "linfonodos",
+          "formato": " ({valor})",
+          "ajuda": "Opcional. Para quando os linfonodos são descritos por cadeia depois do sinóptico.",
+          "opcoes": [
+            {
+              "valor": "sim",
+              "rotulo": "ver abaixo"
+            }
+          ]
+        },
+        {
+          "id": "metastases",
+          "rotulo": "Metástase à distância",
+          "tipo": "unica",
+          "nucleo": true,
+          "ajuda": "Define o pM.",
+          "opcoes": [
+            {
+              "valor": "na",
+              "rotulo": "não se aplica"
+            },
+            {
+              "valor": "nao_informada",
+              "rotulo": "não informada"
+            },
+            {
+              "valor": "presente",
+              "rotulo": "presente, confirmada histologicamente",
+              "texto": "presente"
+            }
+          ]
+        },
+        {
+          "id": "met_sitios",
+          "rotulo": "Sítios de metástase",
+          "tipo": "multipla",
+          "nucleo": true,
+          "permiteOutro": true,
+          "separador": "lista",
+          "visivelSe": {
+            "campo": "metastases",
+            "igual": "presente"
+          },
+          "anexaEm": "metastases",
+          "formato": " ({valor})",
+          "ajuda": "M1a: pele, partes moles ou linfonodo não regional. M1b: pulmão. M1c: outras vísceras. M1d: sistema nervoso central.",
+          "opcoes": [
+            {
+              "valor": "pele",
+              "rotulo": "pele ou partes moles a distância"
+            },
+            {
+              "valor": "ln_nao_regional",
+              "rotulo": "linfonodo não regional"
+            },
+            {
+              "valor": "pulmao",
+              "rotulo": "pulmão"
+            },
+            {
+              "valor": "figado",
+              "rotulo": "fígado"
+            },
+            {
+              "valor": "osso",
+              "rotulo": "osso"
+            },
+            {
+              "valor": "outras_visceras",
+              "rotulo": "outra víscera"
+            },
+            {
+              "valor": "snc",
+              "rotulo": "sistema nervoso central"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Biomarcadores",
+      "campos": [
+        {
+          "id": "braf",
+          "rotulo": "BRAF",
+          "tipo": "unica",
+          "permiteOutro": true,
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "v600e",
+              "rotulo": "mutação V600E detectada"
+            },
+            {
+              "valor": "v600k",
+              "rotulo": "mutação V600K detectada"
+            },
+            {
+              "valor": "nao_detectada",
+              "rotulo": "mutação não detectada"
+            }
+          ]
+        },
+        {
+          "id": "braf_metodo",
+          "rotulo": "Método do BRAF",
+          "tipo": "unica",
+          "permiteOutro": true,
+          "visivelSe": {
+            "campo": "braf",
+            "preenchido": true
+          },
+          "anexaEm": "braf",
+          "formato": " ({valor})",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "ihq",
+              "rotulo": "imuno-histoquímica, clone VE1"
+            },
+            {
+              "valor": "pcr",
+              "rotulo": "PCR"
+            },
+            {
+              "valor": "ngs",
+              "rotulo": "sequenciamento de nova geração"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Achados adicionais",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "achados",
+          "rotulo": "Achados adicionais",
+          "tipo": "multipla",
+          "permiteOutro": true,
+          "separador": "lista",
+          "ajuda": "Opcional.",
+          "opcoes": [
+            {
+              "valor": "nevo",
+              "rotulo": "nevo melanocítico associado"
+            },
+            {
+              "valor": "nevo_congenito",
+              "rotulo": "nevo congênito associado"
+            },
+            {
+              "valor": "nevo_displasico",
+              "rotulo": "nevo displásico associado"
+            },
+            {
+              "valor": "elastose",
+              "rotulo": "elastose solar"
+            },
+            {
+              "valor": "ceratose",
+              "rotulo": "ceratose actínica"
+            },
+            {
+              "valor": "cicatriz",
+              "rotulo": "cicatriz de procedimento prévio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Estadiamento patológico",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "pT",
+          "rotulo": "Tumor primário (pT)",
+          "tipo": "calculado",
+          "rotuloLaudo": "Estadiamento patológico (pTNM, AJCC 8ª edição)",
+          "nucleo": true,
+          "prefixo": {
+            "padrao": "p"
+          },
+          "semSugestao": "Informe a espessura de Breslow e a ulceração para o cálculo.",
+          "ajuda": "AJCC 8ª edição. T1a: menos de 0,8 mm sem ulceração. T1b: menos de 0,8 mm com ulceração, ou 0,8 a 1,0 mm. T2: acima de 1,0 até 2,0 mm. T3: acima de 2,0 até 4,0 mm. T4: acima de 4,0 mm. a = sem ulceração, b = com ulceração. Ampliação sem tumor residual: T0 manual.",
+          "opcoes": [
+            {
+              "valor": "TX",
+              "rotulo": "TX"
+            },
+            {
+              "valor": "T0",
+              "rotulo": "T0"
+            },
+            {
+              "valor": "Tis",
+              "rotulo": "Tis"
+            },
+            {
+              "valor": "T1a",
+              "rotulo": "T1a"
+            },
+            {
+              "valor": "T1b",
+              "rotulo": "T1b"
+            },
+            {
+              "valor": "T2a",
+              "rotulo": "T2a"
+            },
+            {
+              "valor": "T2b",
+              "rotulo": "T2b"
+            },
+            {
+              "valor": "T3a",
+              "rotulo": "T3a"
+            },
+            {
+              "valor": "T3b",
+              "rotulo": "T3b"
+            },
+            {
+              "valor": "T4a",
+              "rotulo": "T4a"
+            },
+            {
+              "valor": "T4b",
+              "rotulo": "T4b"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "campo": "componente",
+                "igual": "in_situ"
+              },
+              "resultado": "Tis",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "campo": "espessura_status",
+                "igual": "nao_avaliavel"
+              },
+              "resultado": "TX",
+              "exclusivo": true
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "breslow",
+                    "menorQue": 0.8
+                  },
+                  {
+                    "campo": "ulceracao",
+                    "igual": "nao_identificada"
+                  }
+                ]
+              },
+              "resultado": "T1a"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "breslow",
+                    "menorQue": 0.8
+                  },
+                  {
+                    "campo": "ulceracao",
+                    "igual": "presente"
+                  }
+                ]
+              },
+              "resultado": "T1b"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "breslow",
+                    "maiorOuIgual": 0.8,
+                    "menorOuIgual": 1
+                  },
+                  {
+                    "campo": "ulceracao",
+                    "preenchido": true
+                  }
+                ]
+              },
+              "resultado": "T1b"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "breslow",
+                    "maiorQue": 1,
+                    "menorOuIgual": 2
+                  },
+                  {
+                    "campo": "ulceracao",
+                    "igual": "nao_identificada"
+                  }
+                ]
+              },
+              "resultado": "T2a"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "breslow",
+                    "maiorQue": 1,
+                    "menorOuIgual": 2
+                  },
+                  {
+                    "campo": "ulceracao",
+                    "igual": "presente"
+                  }
+                ]
+              },
+              "resultado": "T2b"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "breslow",
+                    "maiorQue": 2,
+                    "menorOuIgual": 4
+                  },
+                  {
+                    "campo": "ulceracao",
+                    "igual": "nao_identificada"
+                  }
+                ]
+              },
+              "resultado": "T3a"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "breslow",
+                    "maiorQue": 2,
+                    "menorOuIgual": 4
+                  },
+                  {
+                    "campo": "ulceracao",
+                    "igual": "presente"
+                  }
+                ]
+              },
+              "resultado": "T3b"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "breslow",
+                    "maiorQue": 4
+                  },
+                  {
+                    "campo": "ulceracao",
+                    "igual": "nao_identificada"
+                  }
+                ]
+              },
+              "resultado": "T4a"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "breslow",
+                    "maiorQue": 4
+                  },
+                  {
+                    "campo": "ulceracao",
+                    "igual": "presente"
+                  }
+                ]
+              },
+              "resultado": "T4b"
+            }
+          ]
+        },
+        {
+          "id": "pN",
+          "rotulo": "Linfonodos regionais (pN)",
+          "tipo": "calculado",
+          "nucleo": true,
+          "prefixo": {
+            "padrao": "p"
+          },
+          "anexaEm": "pT",
+          "formato": ", {valor}",
+          "semSugestao": "Informe os linfonodos, a detecção clínica e a microssatelitose para o cálculo.",
+          "ajuda": "N1a/N2a/N3a: 1, 2 a 3, ou 4 ou mais linfonodos clinicamente ocultos. N1b/N2b/N3b: algum clinicamente detectado (N3b também com linfonodos coalescentes). N1c: microssatélite, satélite ou trânsito sem linfonodo comprometido; N2c com 1 linfonodo; N3c com 2 ou mais ou coalescentes.",
+          "opcoes": [
+            {
+              "valor": "NX",
+              "rotulo": "NX"
+            },
+            {
+              "valor": "N0",
+              "rotulo": "N0"
+            },
+            {
+              "valor": "N1a",
+              "rotulo": "N1a"
+            },
+            {
+              "valor": "N1b",
+              "rotulo": "N1b"
+            },
+            {
+              "valor": "N1c",
+              "rotulo": "N1c"
+            },
+            {
+              "valor": "N2a",
+              "rotulo": "N2a"
+            },
+            {
+              "valor": "N2b",
+              "rotulo": "N2b"
+            },
+            {
+              "valor": "N2c",
+              "rotulo": "N2c"
+            },
+            {
+              "valor": "N3a",
+              "rotulo": "N3a"
+            },
+            {
+              "valor": "N3b",
+              "rotulo": "N3b"
+            },
+            {
+              "valor": "N3c",
+              "rotulo": "N3c"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "nao_enviados"
+                  },
+                  {
+                    "nao": {
+                      "algum": [
+                        {
+                          "campo": "microssatelites",
+                          "igual": "presente"
+                        },
+                        {
+                          "campo": "satelites_transito",
+                          "contem": ["satelites", "transito"]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "resultado": "NX"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "negativos"
+                  },
+                  {
+                    "nao": {
+                      "algum": [
+                        {
+                          "campo": "microssatelites",
+                          "igual": "presente"
+                        },
+                        {
+                          "campo": "satelites_transito",
+                          "contem": ["satelites", "transito"]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "resultado": "N0"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "em": ["negativos", "nao_enviados"]
+                  },
+                  {
+                    "algum": [
+                      {
+                        "campo": "microssatelites",
+                        "igual": "presente"
+                      },
+                      {
+                        "campo": "satelites_transito",
+                        "contem": ["satelites", "transito"]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "resultado": "N1c"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "positivos"
+                  },
+                  {
+                    "campo": "ln_positivos",
+                    "maiorOuIgual": 1,
+                    "menorOuIgual": 1
+                  },
+                  {
+                    "campo": "ln_deteccao",
+                    "igual": "oculto"
+                  },
+                  {
+                    "nao": {
+                      "algum": [
+                        {
+                          "campo": "microssatelites",
+                          "igual": "presente"
+                        },
+                        {
+                          "campo": "satelites_transito",
+                          "contem": ["satelites", "transito"]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "nao": {
+                      "campo": "coalescentes",
+                      "igual": "presentes"
+                    }
+                  }
+                ]
+              },
+              "resultado": "N1a"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "positivos"
+                  },
+                  {
+                    "campo": "ln_positivos",
+                    "maiorOuIgual": 1,
+                    "menorOuIgual": 1
+                  },
+                  {
+                    "campo": "ln_deteccao",
+                    "igual": "clinico"
+                  },
+                  {
+                    "nao": {
+                      "algum": [
+                        {
+                          "campo": "microssatelites",
+                          "igual": "presente"
+                        },
+                        {
+                          "campo": "satelites_transito",
+                          "contem": ["satelites", "transito"]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "nao": {
+                      "campo": "coalescentes",
+                      "igual": "presentes"
+                    }
+                  }
+                ]
+              },
+              "resultado": "N1b"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "positivos"
+                  },
+                  {
+                    "campo": "ln_positivos",
+                    "maiorOuIgual": 2,
+                    "menorOuIgual": 3
+                  },
+                  {
+                    "campo": "ln_deteccao",
+                    "igual": "oculto"
+                  },
+                  {
+                    "nao": {
+                      "algum": [
+                        {
+                          "campo": "microssatelites",
+                          "igual": "presente"
+                        },
+                        {
+                          "campo": "satelites_transito",
+                          "contem": ["satelites", "transito"]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "nao": {
+                      "campo": "coalescentes",
+                      "igual": "presentes"
+                    }
+                  }
+                ]
+              },
+              "resultado": "N2a"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "positivos"
+                  },
+                  {
+                    "campo": "ln_positivos",
+                    "maiorOuIgual": 2,
+                    "menorOuIgual": 3
+                  },
+                  {
+                    "campo": "ln_deteccao",
+                    "igual": "clinico"
+                  },
+                  {
+                    "nao": {
+                      "algum": [
+                        {
+                          "campo": "microssatelites",
+                          "igual": "presente"
+                        },
+                        {
+                          "campo": "satelites_transito",
+                          "contem": ["satelites", "transito"]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "nao": {
+                      "campo": "coalescentes",
+                      "igual": "presentes"
+                    }
+                  }
+                ]
+              },
+              "resultado": "N2b"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "positivos"
+                  },
+                  {
+                    "campo": "ln_positivos",
+                    "maiorOuIgual": 1,
+                    "menorOuIgual": 1
+                  },
+                  {
+                    "algum": [
+                      {
+                        "campo": "microssatelites",
+                        "igual": "presente"
+                      },
+                      {
+                        "campo": "satelites_transito",
+                        "contem": ["satelites", "transito"]
+                      }
+                    ]
+                  },
+                  {
+                    "nao": {
+                      "campo": "coalescentes",
+                      "igual": "presentes"
+                    }
+                  }
+                ]
+              },
+              "resultado": "N2c"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "positivos"
+                  },
+                  {
+                    "campo": "ln_positivos",
+                    "maiorOuIgual": 4
+                  },
+                  {
+                    "campo": "ln_deteccao",
+                    "igual": "oculto"
+                  },
+                  {
+                    "nao": {
+                      "algum": [
+                        {
+                          "campo": "microssatelites",
+                          "igual": "presente"
+                        },
+                        {
+                          "campo": "satelites_transito",
+                          "contem": ["satelites", "transito"]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "nao": {
+                      "campo": "coalescentes",
+                      "igual": "presentes"
+                    }
+                  }
+                ]
+              },
+              "resultado": "N3a"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "positivos"
+                  },
+                  {
+                    "nao": {
+                      "algum": [
+                        {
+                          "campo": "microssatelites",
+                          "igual": "presente"
+                        },
+                        {
+                          "campo": "satelites_transito",
+                          "contem": ["satelites", "transito"]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "algum": [
+                      {
+                        "todos": [
+                          {
+                            "campo": "ln_positivos",
+                            "maiorOuIgual": 4
+                          },
+                          {
+                            "campo": "ln_deteccao",
+                            "igual": "clinico"
+                          }
+                        ]
+                      },
+                      {
+                        "campo": "coalescentes",
+                        "igual": "presentes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "resultado": "N3b"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "linfonodos",
+                    "igual": "positivos"
+                  },
+                  {
+                    "algum": [
+                      {
+                        "campo": "microssatelites",
+                        "igual": "presente"
+                      },
+                      {
+                        "campo": "satelites_transito",
+                        "contem": ["satelites", "transito"]
+                      }
+                    ]
+                  },
+                  {
+                    "algum": [
+                      {
+                        "campo": "ln_positivos",
+                        "maiorOuIgual": 2
+                      },
+                      {
+                        "campo": "coalescentes",
+                        "igual": "presentes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "resultado": "N3c"
+            }
+          ]
+        },
+        {
+          "id": "pM",
+          "rotulo": "Metástase à distância (pM)",
+          "tipo": "calculado",
+          "prefixo": {
+            "padrao": "p"
+          },
+          "anexaEm": "pT",
+          "formato": ", {valor}",
+          "ajuda": "Calculado a partir dos sítios de metástase. O sufixo de DHL (0)/(1) é clínico e não é aplicado aqui.",
+          "semSugestao": "Sem metástase confirmada. O pM não entra no laudo.",
+          "opcoes": [
+            {
+              "valor": "M1a",
+              "rotulo": "M1a"
+            },
+            {
+              "valor": "M1b",
+              "rotulo": "M1b"
+            },
+            {
+              "valor": "M1c",
+              "rotulo": "M1c"
+            },
+            {
+              "valor": "M1d",
+              "rotulo": "M1d"
+            }
+          ],
+          "regras": [
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "metastases",
+                    "igual": "presente"
+                  },
+                  {
+                    "campo": "met_sitios",
+                    "contem": ["pele", "ln_nao_regional"]
+                  }
+                ]
+              },
+              "resultado": "M1a"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "metastases",
+                    "igual": "presente"
+                  },
+                  {
+                    "campo": "met_sitios",
+                    "contem": ["pulmao"]
+                  }
+                ]
+              },
+              "resultado": "M1b"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "metastases",
+                    "igual": "presente"
+                  },
+                  {
+                    "campo": "met_sitios",
+                    "contem": ["figado", "osso", "outras_visceras"]
+                  }
+                ]
+              },
+              "resultado": "M1c"
+            },
+            {
+              "se": {
+                "todos": [
+                  {
+                    "campo": "metastases",
+                    "igual": "presente"
+                  },
+                  {
+                    "campo": "met_sitios",
+                    "contem": ["snc"]
+                  }
+                ]
+              },
+              "resultado": "M1d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Nota",
+      "espacoAntes": true,
+      "campos": [
+        {
+          "id": "nota",
+          "rotulo": "Nota",
+          "tipo": "multipla",
+          "permiteOutro": true,
+          "separador": " ",
+          "ajuda": "Opcional. Cada item marcado entra como uma frase da nota.",
+          "opcoes": [
+            {
+              "valor": "pn_clinico",
+              "rotulo": "pN depende de informação clínica",
+              "texto": "A distinção entre linfonodo clinicamente oculto e clinicamente detectado no pN baseia-se na informação clínica recebida."
+            },
+            {
+              "valor": "sentinela_indicacao",
+              "rotulo": "sugerir discussão de linfonodo sentinela",
+              "texto": "Pela espessura e pelos fatores de risco, sugerimos discutir a indicação de biópsia de linfonodo sentinela."
+            },
+            {
+              "valor": "ampliacao",
+              "rotulo": "ampliação sem tumor residual",
+              "texto": "O estadiamento do tumor primário refere-se à excisão anterior; a ampliação não mostrou neoplasia residual."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

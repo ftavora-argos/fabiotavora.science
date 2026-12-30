@@ -65,6 +65,14 @@
       "icone": "pele"
     },
     {
+      "id": "pele-melanoma",
+      "titulo": "Melanoma cutâneo, excisão",
+      "orgao": "Pele",
+      "procedimento": "Excisão, ampliação e linfonodo sentinela",
+      "arquivo": "pele-melanoma.json",
+      "icone": "pele"
+    },
+    {
       "id": "prostata-prostatectomia",
       "titulo": "Adenocarcinoma de próstata, prostatectomia radical",
       "orgao": "Próstata",
