@@ -103,6 +103,14 @@
       "procedimento": "Nefrectomia",
       "arquivo": "rim-nefrectomia.json",
       "icone": "rim"
+    },
+    {
+      "id": "pelve-renal-ureter",
+      "titulo": "Carcinoma da pelve renal e ureter",
+      "orgao": "Pelve renal e ureter",
+      "procedimento": "Nefroureterectomia e ureterectomia",
+      "arquivo": "pelve-renal-ureter.json",
+      "icone": "rim"
     }
   ]
 }
